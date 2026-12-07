@@ -39,7 +39,7 @@ Concepts and problem-solving approaches will be explained independently of progr
 | 2 | Arrays and Strings | Traversal, searching and manipulation |
 | 3 | Linked Lists | Singly, doubly and circular linked lists |
 | 4 | Stack and Queue | LIFO, FIFO and their applications |
-| 5 | Trees | Binary Trees, BST and tree traversals |
+| 5 | [Trees](trees/README.md) | Binary Trees, BST and tree traversals |
 | 6 | Graphs | Graph representation and traversal |
 | 7 | Searching and Sorting | Common searching and sorting algorithms |
 | 8 | Hashing | HashMap, HashSet and related problems |

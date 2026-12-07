@@ -2,6 +2,8 @@
 
 Learn how hierarchical data is organized, represented, traversed, and searched using Tree data structures.
 
+[← Back to Course Home](../README.md)
+
 ---
 
 ## 📚 Table of Contents
@@ -37,17 +39,16 @@ Before starting this chapter, you should understand:
 
 ## 🗺️ Chapter Roadmap
 
-| No. | Topic                    | What You Will Learn                                   |
-| --: | ------------------------ | ----------------------------------------------------- |
-|  01 | Tree Fundamentals        | Introduction, characteristics and applications        |
-|  02 | Tree Terminology         | Root, Parent, Child, Leaf, Level, Depth, Height, etc. |
-|  03 | Types of Trees           | Common Tree types and their applications              |
-|  04 | Binary Tree              | Structure, properties and representation              |
-|  05 | Tree Traversals          | Preorder, Inorder, Postorder and Level Order          |
-|  06 | BFS and DFS              | Breadth-First and Depth-First Search                  |
-|  07 | Binary Search Tree       | Properties, searching, insertion and deletion         |
-|  08 | Problem-Solving Patterns | Common Tree problem-solving approaches                |
-|  09 | Complexity Analysis      | Time and space complexity                             |
+| No. | Topic                    | What You Will Learn                                   | Course Content |
+| --: | ------------------------ | ----------------------------------------------------- | -------------- |
+|  01 | [Tree Fundamentals](01-introduction.md) | Introduction, terminology and applications | [Open](01-introduction.md) |
+|  02 | [Types of Trees](02-types-of-tree.md) | Common Tree types and their applications | [Open](02-types-of-tree.md) |
+|  03 | [Binary Tree](03-binary-tree.md) | Structure, properties and representation | [Open](03-binary-tree.md) |
+|  04 | [Binary Search Tree](04-binary-search-tree.md) | Properties, searching, insertion and deletion | [Open](04-binary-search-tree.md) |
+|  05 | [DFS Traversal](05-dfs-traversal.md) | Iterative depth-first traversal | [Open](05-dfs-traversal.md) |
+|  06 | BFS and DFS | Breadth-First and Depth-First Search | Coming soon |
+|  07 | Problem-Solving Patterns | Common Tree problem-solving approaches | Coming soon |
+|  08 | Complexity Analysis | Time and space complexity | Coming soon |
 
 ## 💻 Exercises and Practice
 
@@ -56,8 +57,8 @@ Practice problems are organized by difficulty:
 | Difficulty | Learning Focus                                   |
 | ---------- | ------------------------------------------------ |
 | 🟢 Easy    | Tree terminology, structure and basic traversals |
-| 🟡 Medium  | Recursion, BFS, DFS and Tree properties          |
-| 🔴 Hard    | Complex Tree problems and optimized solutions    |
+| 🟡 Medium  | Recursion, BFS, DFS and Tree properties         |
+| 🔴 Hard    | Complex Tree problems and optimized solutions   |
 
 **Practice Guidelines:**
 
