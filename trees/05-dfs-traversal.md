@@ -422,6 +422,16 @@ Implement the three DFS traversals and compare the outputs.
 - [ ] I can construct a Binary Tree and traverse all its nodes.
 - [ ] I can identify the traversal order by looking at a Binary Tree.
 
-**Learning Outcome:** I can programmatically traverse a Binary Tree using iterative DFS techniques and understand the role of a Stack in visiting every node.
+## 10. DFS Practice Problems
 
-**Next Session:** Implementing DFS using Recursion and understanding how the call stack works.
+Strengthen your understanding by solving one problem from each difficulty level:
+
+- 🟢 **Easy:** [BFS Easy Practice Exercises](excercises/bfs-easy.md)
+- 🟡 **Medium:** [BFS Medium Practice Exercises](excercises/bfs-medium.md)
+- 🔴 **Hard:** [BFS Hard Practice Exercises](excercises/bfs-hard.md)
+
+---
+
+**Learning Outcome:** I can programmatically traverse a Binary Tree using BFS, understand how a Queue maintains the traversal order, and solve level-based tree problems independently.
+
+**Next Session:** BFS traversal to solve common Binary Tree interview problems.
