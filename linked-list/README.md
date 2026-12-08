@@ -31,7 +31,7 @@ By the end of this chapter, you should be able to:
 
 Before starting this chapter, you should understand:
 
-- Programming fundamentals and Java basics.
+- Programming fundamentals and basics of any programming language.
 - Classes, objects and constructors.
 - References and memory allocation.
 - Loops, conditional statements and methods.
