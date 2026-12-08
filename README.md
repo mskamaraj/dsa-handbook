@@ -37,7 +37,7 @@ Concepts and problem-solving approaches will be explained independently of progr
 |---:|---|---|
 | 1 | DSA Fundamentals | Problem-solving basics and Big O notation |
 | 2 | Arrays and Strings | Traversal, searching and manipulation |
-| 3 | Linked Lists | Singly, doubly and circular linked lists |
+| 3 | [Linked Lists](linked-list/README.md) | Singly, doubly and circular linked lists |
 | 4 | Stack and Queue | LIFO, FIFO and their applications |
 | 5 | [Trees](trees/README.md) | Binary Trees, BST and tree traversals |
 | 6 | Graphs | Graph representation and traversal |
