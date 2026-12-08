@@ -25,12 +25,8 @@ Each node points only in the forward direction.
 
 ### Structure
 
-```text
-Head
- |
- v
-[10 | •] → [20 | •] → [30 | •] → [40 | null]
-```
+![Singly Linked List](diagrams/singly-linked-list.png)
+
 
 ### Characteristics
 
@@ -58,10 +54,8 @@ This allows traversal in both forward and backward directions.
 
 ### Structure
 
-```text
-null ← [10] ⇄ [20] ⇄ [30] ⇄ [40] → null
-        Head                         Tail
-```
+![Doubly Linked List](diagrams/doubly-linked-list.png)
+
 
 ### Characteristics
 
@@ -85,6 +79,8 @@ A Circular Singly Linked List is similar to a Singly Linked List, but the last n
 This creates a circular structure.
 
 ### Structure
+
+![Cicurlar Singly Linked List](diagrams/circular-singly-linked-list.png)
 
 ```text
        ┌─────────────────────────┐
@@ -114,6 +110,8 @@ A Circular Doubly Linked List combines the characteristics of a Doubly Linked Li
 Each node maintains previous and next references, and the first and last nodes are connected in both directions.
 
 ### Structure
+
+![Cicurlar Doubly Linked List](diagrams/circular-doubly-linked-list.png)
 
 ```text
        ┌─────────────────────────────┐
