@@ -246,7 +246,48 @@ Two approaches:
 
 Both approaches have O(N) worst-case time complexity for N nodes.
 
-## 7. Exercises – Tree Construction and Traversals
+
+## 7. Real-World Applications of Tree Traversals
+
+Different traversal techniques solve different problems depending on the order in which we need to process nodes.
+
+### 1. Preorder Traversal (Root → Left → Right)
+
+1. **Backup Folder Structure:** Record a folder before its subfolders so the complete hierarchy can be recreated.
+2. **Organization Hierarchy:** Export a manager before listing their reporting employees.
+3. **Application Configuration:** Load parent configurations before processing nested configurations.
+
+### 2. Inorder Traversal (Left → Root → Right)
+
+1. **Product Price Listing:** Display products from lowest to highest price using a Binary Search Tree (BST).
+2. **Student Roll Number Listing:** Retrieve student roll numbers in ascending order using a BST.
+3. **File Version Listing:** Display file versions in ascending order using a BST.
+
+### 3. Postorder Traversal (Left → Right → Root)
+
+1. **Directory Size Calculation:** Calculate the total folder size after calculating the sizes of its subfolders.
+2. **Application Shutdown:** Stop dependent services before shutting down the services they depend on.
+3. **Expression Evaluation:** Evaluate inner mathematical operations before performing outer operations.
+
+### 4. Breadth-First Search (BFS) – Level Order Traversal
+
+1. **Organization Reporting:** Display employees level by level, starting from the CEO and moving through each management level.
+2. **Social Network Connections:** Find direct connections first, followed by friends-of-friends.
+3. **File System Search:** Find files or folders at a particular directory depth by exploring one level at a time.
+
+### Think and Explore
+
+Can you identify three more real-world applications for each traversal technique?
+
+Consider software applications, operating systems, databases, automation testing, and Artificial Intelligence.
+
+**Remember:**
+- Preorder: Process the parent before its children.
+- Inorder: Process the left subtree, parent, and right subtree.
+- Postorder: Process children before the parent.
+- BFS: Process all nodes at the current level before moving to the next level.
+
+## 8. Exercises – Tree Construction and Traversals
 
 For each exercise:
 
