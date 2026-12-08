@@ -41,22 +41,22 @@ Before starting this chapter, you should understand:
 
 | No. | Topic | What You Will Learn | Course Content |
 |---|---|---|---|
-| 01 | Introduction to Linked Lists | Concept, structure, nodes, references and applications | Coming soon |
-| 02 | Types of Linked Lists | Singly, Doubly and Circular Linked Lists | Coming soon |
-| 03 | Singly Linked List | Node implementation, traversal, insertion, deletion and searching | Coming soon |
-| 04 | Doubly Linked List | Forward and backward traversal, insertion and deletion | Coming soon |
-| 05 | Problem-Solving Patterns | Common Linked List problem-solving techniques | Coming soon |
-| 06 | Complexity Analysis | Time and space complexity of Linked List operations | Coming soon |
+| 01 | [Introduction to Linked Lists](01-introduction.md) | Concept, structure, nodes, references and applications | [Open](01-introduction.md) |
+| 02 | [Types of Linked Lists](02-types-of-linked-list.md) | Singly, Doubly and Circular Linked Lists | [Open](02-types-of-linked-list.md) |
+| 03 | [Singly Linked List](03-singly-linked-list.md) | Node implementation, traversal, insertion, deletion and searching | [Open](03-singly-linked-list.md) |
+| 04 | [Doubly Linked List](04-doubly-linked-list.md) | Forward and backward traversal, insertion and deletion | [Open](04-doubly-linked-list.md) |
+| 05 | [Linked List Traversal](05-linked-list-traversal.md) | Iterative traversal, length, middle, and nth-node problems | [Open](05-linked-list-traversal.md) |
+| 06 | [Cycle Detection](06-cyclic-list.md) | Detecting cyclic lists and the slow/fast pointer technique | [Open](06-cyclic-list.md) |
 
 ## 💻 Exercises and Practice
 
 Practice problems are organized by difficulty:
 
-| Difficulty | Learning Focus |
+| Difficulty | Learning Focus | 
 |---|---|
-| 🟢 Easy | Traversal, searching and basic Linked List operations |
+| 🟢 Easy | Traversal, searching and basic Linked List operations | 
 | 🟡 Medium | Reversing, two pointers and cycle detection |
-| 🔴 Hard | Complex pointer manipulation and optimized solutions |
+| 🔴 Hard | Complex pointer manipulation and optimized solutions | 
 
 **Practice Guidelines:**
 
