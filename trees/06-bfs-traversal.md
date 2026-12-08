@@ -399,6 +399,8 @@ int[] values = {40, 20, 60, 10, 30, 50, 70};
 
 Implement BFS traversal and compare its output with the three DFS traversal outputs.
 
+---
+
 ## 9. Completion Checklist
 
 - [ ] I understand what Breadth-First Search is.
