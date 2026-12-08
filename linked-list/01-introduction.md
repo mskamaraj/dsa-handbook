@@ -36,12 +36,8 @@ Each node maintains a reference to the next node, creating a chain of connected 
 
 ### Example
 
-```text
-Head
- |
- v
-[10 | next] → [20 | next] → [30 | next] → [40 | null]
-```
+![Linked List](diagrams/singly-linked-list-without-header.png)
+
 
 Here:
 
