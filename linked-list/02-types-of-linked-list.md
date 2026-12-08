@@ -82,11 +82,6 @@ This creates a circular structure.
 
 ![Cicurlar Singly Linked List](diagrams/circular-singly-linked-list.png)
 
-```text
-       ┌─────────────────────────┐
-       ↓                         |
-Head → [10] → [20] → [30] → [40] ┘
-```
 
 ### Characteristics
 
@@ -112,14 +107,6 @@ Each node maintains previous and next references, and the first and last nodes a
 ### Structure
 
 ![Cicurlar Doubly Linked List](diagrams/circular-doubly-linked-list.png)
-
-```text
-       ┌─────────────────────────────┐
-       ↓                             |
-     [10] ⇄ [20] ⇄ [30] ⇄ [40]
-       ↑                             |
-       └─────────────────────────────┘
-```
 
 - The last node's next reference points to the first node.
 - The first node's previous reference points to the last node.
