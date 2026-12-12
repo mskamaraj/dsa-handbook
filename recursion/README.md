@@ -52,9 +52,9 @@ Follow the chapters in sequence. Each chapter builds on concepts introduced in t
 | 04 | Thinking Recursively | Break a problem into smaller subproblems and define recursive relationships. | [Open](04-thinking-recursively.md) |
 | 05 | Pre-Call and Post-Call Execution | Understand operations performed before and after a recursive call. | [Open](05-pre-and-post-call-execution.md) |
 | 06 | Multiple Recursive Calls | Understand recursive branching, multiple calls, and how results return. | [Open](06-multiple-recursive-call.md) |
-| 07 | Recursion Problem-Solving Patterns | Recognize and apply common patterns to solve recursive problems. | Coming soon |
-| 08 | Complexity Analysis | Analyze time and auxiliary space complexity of recursive algorithms. | Coming soon |
-| 09 | Real-World Applications | Explore where recursive problem-solving is useful in software systems. | Coming soon |
+| 07 | Recursion Problem-Solving Patterns | Recognize and apply common patterns to solve recursive problems. | [Open](07-problem-solving-patterns.md) |
+| 08 | Complexity Analysis | Analyze time and auxiliary space complexity of recursive algorithms. | [Open](08-complexity-analysis.md) |
+| 09 | Real-World Applications of Recursion | Explore practical uses of recursion in file systems, nested JSON, DOM processing, Divide and Conquer, and backtracking. | [Open](09-real-world-applications.md) |
 
 ## 💻 Exercises and Practice
 
@@ -108,6 +108,7 @@ It is particularly useful when solving problems involving:
 - [ ] Apply recursion to arrays and strings.
 - [ ] Solve problems using combinations, permutations, and backtracking.
 - [ ] Analyze time and space complexity.
+- [ ] Recognize real-world applications of recursion in software systems.
 - [ ] Complete Easy, Medium, and Hard exercises.
 
 ---
