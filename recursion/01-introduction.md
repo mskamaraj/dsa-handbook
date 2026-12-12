@@ -1,4 +1,4 @@
-# 01 – Introduction to Recursion
+# Introduction to Recursion
 
 [← Back to Recursion Course](../README.md)
 
