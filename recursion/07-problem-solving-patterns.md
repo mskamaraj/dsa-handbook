@@ -1,16 +1,6 @@
-# 07 – Recursion Problem-Solving Patterns
+# Recursion Problem-Solving Patterns
 
-## 1. Learning Objectives
-
-By the end of this chapter, you should be able to:
-
-- Recognize common recursive problem-solving patterns.
-- Identify how a problem can be reduced into smaller subproblems.
-- Decide whether a problem requires one or multiple recursive calls.
-- Understand the difference between divide and conquer and backtracking.
-- Select an appropriate recursive approach for a given problem.
-
-## 2. Why Do We Need Recursion Patterns?
+## 1. Why Do We Need Recursion Patterns?
 
 When solving coding interview problems, the challenge is not just writing a recursive function.
 
@@ -32,7 +22,7 @@ For example:
 
 Understanding these patterns helps us recognize the approach before writing code.
 
-## 3. Pattern 1 – Reduce the Problem by One
+## 2. Pattern 1 – Reduce the Problem by One
 
 **Concept**
 
@@ -92,7 +82,7 @@ factorial(4)
 - Count digits in a number.
 - Print numbers in ascending or descending order.
 
-## 4. Pattern 2 – Reduce the Search Space
+## 3. Pattern 2 – Reduce the Search Space
 
 **Concept**
 
@@ -169,7 +159,7 @@ Each recursive call searches only the relevant half.
 - Find the first or last occurrence of an element in a sorted array.
 - Find the insertion position in a sorted array.
 
-## 5. Pattern 3 – Make Multiple Choices
+## 4. Pattern 3 – Make Multiple Choices
 
 **Concept**
 
@@ -254,7 +244,7 @@ For a string of length `N`, the total number of subsequences is:
 - Count ways to climb stairs.
 - Generate all combinations.
 
-## 6. Pattern 4 – Divide and Conquer
+## 5. Pattern 4 – Divide and Conquer
 
 **Concept**
 
@@ -327,7 +317,7 @@ The `merge()` method combines the two sorted portions into one sorted section.
 - Merge Sort.
 - Recursive matrix multiplication.
 
-## 7. Pattern 5 – Backtracking: Choose, Explore and Undo
+## 6. Pattern 5 – Backtracking: Choose, Explore and Undo
 
 **Concept**
 
@@ -421,7 +411,7 @@ After exploring one possibility, we restore the original state and try the next 
 - N-Queens.
 - Combination Sum.
 
-## 8. Compare the Recursion Patterns
+## 7. Compare the Recursion Patterns
 
 | Pattern | How the Problem Becomes Smaller | Typical Recursive Calls | Example |
 |---|---|---|---|
@@ -441,7 +431,7 @@ Multiple recursive calls, divide and conquer, and backtracking can all involve b
 
 These categories can overlap. For example, backtracking commonly uses multiple recursive calls.
 
-## 9. How to Identify the Right Pattern?
+## 8. How to Identify the Right Pattern?
 
 When you encounter a recursion problem in an interview, ask these questions:
 
@@ -455,7 +445,7 @@ When you encounter a recursion problem in an interview, ask these questions:
 
 Do not select a pattern just because it resembles a familiar problem. Understand the problem's state, choices, and expected result first.
 
-## 10. Hands-on Thinking
+## 9. Hands-on Thinking
 
 For each problem below, identify the most suitable recursion pattern before implementing it.
 
@@ -476,7 +466,7 @@ For each problem, answer:
 - How many recursive calls are required?
 - Does the problem require combining results or undoing choices?
 
-## 11. Completion Checklist
+## 10. Completion Checklist
 
 - [ ] I can identify the reduce-by-one pattern.
 - [ ] I can identify the reduce-search-space pattern.
@@ -487,7 +477,7 @@ For each problem, answer:
 - [ ] I can identify a suitable pattern before implementing a solution.
 - [ ] I can analyse time and space complexity.
 
-## 12. Learning Outcome
+## 11. Learning Outcome
 
 The goal is to recognize common recursive problem-solving patterns and independently decide how to break a problem into smaller subproblems.
 
