@@ -1,4 +1,4 @@
-# 03 – Internal Execution of Recursive Calls
+# Internal Execution of Recursive Calls
 
 [← Back to Recursion Course](../README.md)
 
