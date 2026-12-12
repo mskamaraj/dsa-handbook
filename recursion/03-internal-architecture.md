@@ -1,80 +1,101 @@
-# Chapter 03: Internal Architecture of Recursive Calls
+# 03 – Internal Execution of Recursive Calls
 
-## 1. What Happens When a Method Is Called?
+[← Back to Recursion Course](../README.md)
 
-Consider a simple Java method:
+## 1. How Does a Recursive Call Work Internally?
 
-```java
-public void process(int number) {
-    int result = number * 2;
-    System.out.println(result);
-}
-```
+When a function calls itself, a new invocation of that function is created.
 
-When `process(10)` is called, the Java runtime creates a new stack frame for that method invocation.
+Each invocation gets its own stack frame containing its parameters, local variables and execution state.
 
-Conceptually, the frame maintains information such as:
-
-- Method parameters.
-- Local variables.
-- Intermediate computation state.
-- Information required to resume execution after another method returns.
-
-Each method invocation has its own execution context.
-
-## 2. What Happens During a Recursive Call?
-
-Consider this example:
+Consider:
 
 ```java
-public void printNumbers(int n) {
+public int calculate(int n) {
+
     if (n == 0) {
-        return;
+        return 0;
     }
 
-    System.out.println(n);
-    printNumbers(n - 1);
+    return n + calculate(n - 1);
 }
 ```
 
-When we execute:
+Calling:
 
 ```java
-printNumbers(3);
+calculate(3);
 ```
 
-The method calls itself repeatedly.
-
-### Call stack creation
-
-<text weight="medium">Each recursive call creates a separate invocation and its own local parameter value.</text>
+Creates the following sequence of function invocations:
 
 ```text
-        CALL STACK
-
-    ┌─────────────────┐
-    │ printNumbers(0) │  ← Top
-    ├─────────────────┤
-    │ printNumbers(1) │
-    ├─────────────────┤
-    │ printNumbers(2) │
-    ├─────────────────┤
-    │ printNumbers(3) │
-    └─────────────────┘
+calculate(3)
+    |
+    v
+calculate(2)
+    |
+    v
+calculate(1)
+    |
+    v
+calculate(0)
 ```
 
-Each invocation has its own value of `n`.
+Although the same function is being called repeatedly, each invocation maintains its own execution state.
 
-| Invocation | Local variable `n` |
-|---|---:|
-| printNumbers(3) | 3 |
-| printNumbers(2) | 2 |
-| printNumbers(1) | 1 |
-| printNumbers(0) | 0 |
+## 2. How Are Recursive Calls Stored in the Stack?
 
-These are separate method invocations. The value of `n` in one invocation does not overwrite the value in another.
+Every recursive invocation creates a new stack frame.
 
-## 3. What Happens After a Recursive Call?
+Let's visualize the stack when `calculate(3)` reaches its base condition.
+
+```text
+              CALL STACK
+
+       +----------------------+
+       | calculate(0)         | <- Current execution
+       | n = 0                |
+       +----------------------+
+       | calculate(1)         |
+       | n = 1                |
+       +----------------------+
+       | calculate(2)         |
+       | n = 2                |
+       +----------------------+
+       | calculate(3)         |
+       | n = 3                |
+       +----------------------+
+```
+
+Notice:
+
+- Every invocation has its own parameter `n`.
+- Previous invocations remain active.
+- Each previous invocation is waiting for its recursive call to return.
+- The most recent invocation is at the top of the stack.
+
+This is how the call stack manages recursive execution.
+
+## 3. What Happens When the Base Condition Is Reached?
+
+The base condition stops further recursive calls.
+
+In our example:
+
+```java
+if (n == 0) {
+    return 0;
+}
+```
+
+When `calculate(0)` executes, it returns `0` to its caller.
+
+Its stack frame is removed, and the previous invocation resumes.
+
+This begins the **returning phase**, also known as stack unwinding.
+
+## 4. What Happens After a Recursive Call?
 
 This is one of the most important concepts in recursion.
 
@@ -82,6 +103,7 @@ Consider:
 
 ```java
 public int calculateSum(int n) {
+
     if (n == 0) {
         return 0;
     }
@@ -97,22 +119,13 @@ Execute:
 ```java
 calculateSum(3);
 ```
-
 Let's understand what happens internally.
 
 ![Recursive Call](diagrams/recursive-call.png)
 
-### Phase 1: Before the recursive call
+### 4.1 Calling Phase
 
-The execution reaches:
-
-```java
-int result = n + calculateSum(n - 1);
-```
-
-The current invocation cannot calculate `result` yet because it needs the result of the next recursive call.
-
-It pauses and waits for that call to return.
+The function keeps calling itself until it reaches the base condition.
 
 ```text
 calculateSum(3)
@@ -123,64 +136,51 @@ calculateSum(2)
 
 calculateSum(1)
     waits for calculateSum(0)
+
+calculateSum(0)
+    returns 0
 ```
 
-### Phase 2: Base condition
+At this point, the pending invocations can resume.
 
-The call `calculateSum(0)` reaches the base condition.
+### 4.2 Returning Phase
 
-```java
-if (n == 0) {
-    return 0;
-}
+Execution resumes from the statement immediately after the recursive call.
+
+Let's trace the calculations:
+
+```text
+calculateSum(0) = 0
+
+calculateSum(1) = 1 + 0 = 1
+
+calculateSum(2) = 2 + 1 = 3
+
+calculateSum(3) = 3 + 3 = 6
 ```
 
-It returns `0` to its caller.
+<text weight="medium">Execution trace</text>
 
-### Phase 3: After the recursive call
+| Invocation | Child returns | Calculation | Result |
+|---|---:|---|---:|
+| calculateSum(0) | — | Base condition | 0 |
+| calculateSum(1) | 0 | 1 + 0 | 1 |
+| calculateSum(2) | 1 | 2 + 1 | 3 |
+| calculateSum(3) | 3 | 3 + 3 | 6 |
 
-Now execution resumes in `calculateSum(1)`.
+**Important:** After a recursive call returns, the previous invocation does not start from the beginning. It resumes from where it was paused.
 
-The expression becomes:
+## 5. How Can We Use Local Variables After a Recursive Call?
 
-```java
-int result = 1 + 0;
-return 1;
-```
+Each invocation maintains its own local variables.
 
-Then `calculateSum(2)` resumes:
+These variables remain available while that invocation is waiting for its recursive call to return.
 
-```java
-int result = 2 + 1;
-return 3;
-```
-
-Finally, `calculateSum(3)` resumes:
-
-```java
-int result = 3 + 3;
-return 6;
-```
-
-### Complete execution trace
-
-| Invocation | Action after child returns | Returned value |
-|---|---|---:|
-| calculateSum(0) | Base condition | 0 |
-| calculateSum(1) | 1 + 0 | 1 |
-| calculateSum(2) | 2 + 1 | 3 |
-| calculateSum(3) | 3 + 3 | 6 |
-
-This process is called **stack unwinding**.
-
-## 4. How Can We Use Local Variables After a Recursive Call?
-
-A method can use its local variables even after the recursive call returns.
-
-Consider this example:
+Consider:
 
 ```java
 public int calculate(int n) {
+
     if (n == 0) {
         return 0;
     }
@@ -195,41 +195,50 @@ public int calculate(int n) {
 }
 ```
 
-Execute:
+Calling:
 
 ```java
 calculate(3);
 ```
 
-Let's trace each invocation.
+Let's trace the values maintained by each invocation.
 
-| Invocation | `current` | `childResult` after return | `finalResult` |
+| Invocation | `current` | `childResult` | `finalResult` |
 |---|---:|---:|---:|
 | calculate(3) | 30 | 60 | 90 |
 | calculate(2) | 20 | 40 | 60 |
 | calculate(1) | 10 | 0 | 10 |
-| calculate(0) | Not assigned | Base case returns 0 | — |
+| calculate(0) | — | — | 0 returned |
 
-Notice what happens:
+### What happens internally?
 
-1. `calculate(3)` stores `current = 30`.
-2. It calls `calculate(2)` and waits.
-3. The child call returns `60`.
-4. The original invocation resumes.
-5. It uses its own `current` value and the returned value to calculate `90`.
+1. `calculate(3)` creates its local variable `current = 30`.
+2. It invokes `calculate(2)` and waits.
+3. `calculate(2)` creates its own `current = 20`.
+4. This continues until `calculate(0)` returns.
+5. `calculate(1)` resumes and uses its own `current = 10`.
+6. The returned value is used to calculate `finalResult`.
+7. The same process continues for the remaining invocations.
 
-The local variable `current` remains available because the original stack frame has not been removed yet.
+Final result:
 
-**Important:** A recursive call does not share local variables with its parent invocation. Each invocation maintains its own local state.
+```text
+calculate(3) = 90
+```
 
-## 5. Pre-Call and Post-Call Activities
+**Key concept:** A child invocation does not overwrite its parent's local variables. Each invocation maintains its own independent local state.
 
-You can perform operations both before and after a recursive call.
+## 6. Pre-Call and Post-Call Activities
 
-### Example A: Activity before the recursive call
+A recursive function can perform operations both before and after the recursive call.
+
+Where you place the operation determines when it executes.
+
+### 6.1 Activity Before the Recursive Call
 
 ```java
 public void process(int n) {
+
     if (n == 0) {
         return;
     }
@@ -248,12 +257,13 @@ Before: 2
 Before: 1
 ```
 
-The activity happens while calls are being created.
+The print statement executes while recursive calls are being created.
 
-### Example B: Activity after the recursive call
+### 6.2 Activity After the Recursive Call
 
 ```java
 public void process(int n) {
+
     if (n == 0) {
         return;
     }
@@ -272,12 +282,13 @@ After: 2
 After: 3
 ```
 
-The activity happens while the recursive calls return.
+The print statement executes when the recursive calls return.
 
-### Example C: Activity before and after the recursive call
+### 6.3 Activity Before and After the Recursive Call
 
 ```java
 public void process(int n) {
+
     if (n == 0) {
         return;
     }
@@ -301,77 +312,52 @@ After: 2
 After: 3
 ```
 
-This demonstrates two different execution phases:
+This demonstrates two execution phases:
 
-- **Calling phase:** Execution moves deeper into recursion.
-- **Returning phase:** Execution resumes in reverse order as calls complete.
+| Calling Phase | Returning Phase |
+|---|---|
+| Calls move deeper | Calls complete in reverse order |
+| Operations before recursive calls execute | Operations after recursive calls execute |
+| Stack frames accumulate | Stack frames are removed |
 
-## 6. Where Are Objects and Variables Stored?
+## 7. How Does Recursion Work with Objects?
 
-It is useful to distinguish local variables from objects created by a method.
+Recursion can also operate on objects such as arrays, linked lists and trees.
 
 Consider:
 
 ```java
-public void process(int n) {
-    int value = n * 2;
+public void process(int[] numbers, int index) {
 
-    int[] numbers = new int[3];
-
-    process(n - 1);
-}
-```
-
-Conceptually:
-
-- `n` and `value` are local variables belonging to that invocation's stack frame.
-- `numbers` is a local reference variable in the stack frame.
-- The array object is allocated in the heap.
-- Each recursive invocation has its own local reference variable, but references can point to the same object if that object is shared.
-
-This distinction matters when recursion works with arrays, linked lists, trees, and other objects.
-
-## 7. Real-World Application: Tree Traversal
-
-Consider a tree:
-
-```text
-        10
-       /  \
-      20   30
-     / \
-    40  50
-```
-
-A recursive traversal can be written as:
-
-```java
-public void preorder(Node node) {
-    if (node == null) {
+    if (index == numbers.length) {
         return;
     }
 
-    System.out.println(node.data);
+    System.out.println(numbers[index]);
 
-    preorder(node.left);
-    preorder(node.right);
+    process(numbers, index + 1);
 }
 ```
 
-Each invocation processes a different node.
+Here:
 
-When `preorder(node.left)` returns, execution continues with `preorder(node.right)` using the original invocation's `node` reference.
+- `index` is a local variable belonging to each invocation.
+- `numbers` is a local reference variable belonging to each invocation.
+- The array object is shared by the invocations because they receive references to the same array.
 
-This is an example of using the current invocation's local state after a recursive call.
+Each invocation has its own `index`, but all invocations can access the same array.
+
+This is important when implementing recursion on arrays, linked lists and trees.
 
 ## 8. Hands-on Thinking
 
 Trace the following programs without executing them first.
 
-### Exercise 1: Before and After
+### Exercise 1: Understand Calling and Returning Phases
 
 ```java
 public void print(int n) {
+
     if (n == 0) {
         return;
     }
@@ -385,14 +371,16 @@ public void print(int n) {
 ```
 
 Questions:
+
 - What is printed during the calling phase?
 - What is printed during the returning phase?
 - Why does the second print happen in reverse order?
 
-### Exercise 2: Local Variables
+### Exercise 2: Understand Local Variables
 
 ```java
 public int calculate(int n) {
+
     if (n == 0) {
         return 0;
     }
@@ -406,6 +394,7 @@ public int calculate(int n) {
 ```
 
 Questions:
+
 - What is the value of `value` in each invocation?
 - Does a child invocation overwrite its parent's `value`?
 - When is `result` assigned?
@@ -413,28 +402,30 @@ Questions:
 
 ### Exercise 3: Post-Call Activity
 
-Write a recursive method that prints numbers from `1` to `N` using a method call that receives `N`.
+Write a recursive method that prints numbers from `1` to `N`.
 
 Think about:
+
 - Should the print statement happen before or after the recursive call?
 - Why does the output order change when you move the print statement?
 
 ## 9. Completion Checklist
 
-- [ ] I understand what a stack frame represents.
-- [ ] I understand how each recursive invocation maintains its own local variables.
-- [ ] I can trace recursive calls using a call stack.
-- [ ] I understand what happens when a recursive call returns.
+- [ ] I understand how recursive invocations create stack frames.
+- [ ] I can visualize multiple recursive calls in the stack.
+- [ ] I understand how each invocation maintains its own local variables.
+- [ ] I understand what happens when the base condition returns.
+- [ ] I can explain stack unwinding.
 - [ ] I can use local variables after a recursive call.
-- [ ] I can distinguish pre-call and post-call activities.
-- [ ] I understand the difference between stack-local references and heap-allocated objects.
+- [ ] I understand pre-call and post-call activities.
+- [ ] I can trace recursive execution without running the code.
 
 ## Learning Outcome
 
-The goal is to understand recursion as a sequence of method invocations, each maintaining its own execution state.
+Understand how recursive function calls are managed internally, how each invocation maintains its own execution state, and how execution resumes during stack unwinding.
 
-Once you understand how calls are stored, paused, resumed, and removed from the call stack, recursive code becomes much easier to trace and design.
+The goal is to visualize recursion as a sequence of function invocations rather than treating it as a programming trick.
 
 ## Next Chapter
 
-**Multiple Recursive Calls** — understand how one invocation can make multiple recursive calls and how their execution is managed by the call stack.
+**Thinking Recursively – How to Identify the Base Condition and Define the Recursive Relationship.**
