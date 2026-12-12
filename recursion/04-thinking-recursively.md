@@ -1,4 +1,4 @@
-# Chapter 02: Thinking Recursively
+# Thinking Recursively
 
 ## 1. How to Think Recursively?
 
