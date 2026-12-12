@@ -1,6 +1,6 @@
 # 🔁 Recursion – Building Recursive Thinking & Problem-Solving Skills
 
-Learn how to break complex problems into smaller subproblems, understand recursive execution, and develop the ability to solve problems using recursion.
+Learn how to break complex problems into smaller subproblems, understand recursive execution, and develop the ability to solve problems independently using recursion.
 
 [← Back to Course Home](../README.md)
 
@@ -20,55 +20,61 @@ Learn how to break complex problems into smaller subproblems, understand recursi
 By the end of this course, you should be able to:
 
 - Understand recursion and how recursive functions execute.
-- Identify problems that can be solved using recursion.
-- Understand base conditions and recursive relationships.
-- Visualize recursive function calls using the call stack.
-- Trace recursive execution and understand return values.
-- Apply recursion to solve problems involving arrays, strings, trees and other data structures.
+- Identify problems that can be broken into smaller subproblems.
+- Define base conditions and recursive relationships.
+- Understand how function calls are managed during recursive execution.
+- Trace recursive calls and follow the return flow.
+- Understand pre-call and post-call execution.
+- Solve problems involving single and multiple recursive calls.
+- Apply recursion to arrays, strings, searching, and backtracking problems.
 - Recognize common recursive problem-solving patterns.
-- Analyze time and space complexity of recursive solutions.
+- Analyze the time and space complexity of recursive solutions.
 
 ## 📋 Prerequisites
 
 Before starting this course, you should understand:
 
-- Programming fundamentals and basics of any programming language.
-- Variables, loops and conditional statements.
+- Programming fundamentals and basic syntax of a programming language.
+- Variables, loops, and conditional statements.
 - Functions and method calls.
-- Arrays and Strings.
+- Arrays and strings.
 - Basic time and space complexity.
 
 ## 🗺️ Chapter Roadmap
 
+Follow the chapters in sequence. Each chapter builds on concepts introduced in the previous one.
+
 | No. | Topic | What You Will Learn | Course Content |
-|---|---|---|---|
-| 01 | Introduction to Recursion | Introduction to recursive thinking and problem-solving | Coming soon |
-| 02 | What Is Recursion? | Recursive functions, base condition, recursive calls and call stack | Coming soon |
-| 03 | Why and When Should We Use Recursion? | Benefits, suitable problem types, limitations and recursion vs iteration | Coming soon |
-| 04 | Real-World Applications | File systems, hierarchical structures, nested data and software applications | Coming soon |
-| 05 | Thinking Recursively | Breaking problems into smaller subproblems, defining base cases and recursive relationships | Coming soon |
-| 06 | Problem-Solving Patterns | Common recursive approaches and techniques | Coming soon |
-| 07 | Complexity Analysis | Time and space complexity of recursive solutions | Coming soon |
-| 08 | Exercises and Practice | Easy, Medium and Hard recursive problems | Coming soon |
+|---:|---|---|---|
+| 01 | Introduction to Recursion | Understand recursion, why it is useful, and how it differs from iteration. | [Open](01-introduction.md) |
+| 02 | Understanding Program Execution | Understand processes, threads, function calls, stack, heap, and variable storage. | [Open](02-program-execution.md) |
+| 03 | Internal Execution of Recursive Calls | Understand recursive call frames, base conditions, and stack unwinding. | [Open](03-internal-architecture.md) |
+| 04 | Thinking Recursively | Break a problem into smaller subproblems and define recursive relationships. | [Open](04-thinking-recursively.md) |
+| 05 | Pre-Call and Post-Call Execution | Understand operations performed before and after a recursive call. | [Open](05-pre-and-post-call-execution.md) |
+| 06 | Multiple Recursive Calls | Understand recursive branching, multiple calls, and how results return. | [Open](06-multiple-recursive-call.md) |
+| 07 | Recursion Problem-Solving Patterns | Recognize and apply common patterns to solve recursive problems. | Coming soon |
+| 08 | Complexity Analysis | Analyze time and auxiliary space complexity of recursive algorithms. | Coming soon |
+| 09 | Real-World Applications | Explore where recursive problem-solving is useful in software systems. | Coming soon |
 
 ## 💻 Exercises and Practice
 
-Practice problems are organized by difficulty.
+Practice problems are organized into three difficulty levels. Each level contains five problems.
 
-| Difficulty | Learning Focus |
-|---|---|
-| 🟢 Easy | Basic recursive functions, base conditions and simple recursive relationships |
-| 🟡 Medium | Arrays, strings, multiple recursive calls and recursive decomposition |
-| 🔴 Hard | Backtracking, permutations, combinations and complex recursive problem-solving |
+| Difficulty | Learning Focus | Exercises |
+|---|---|---|
+| 🟢 Easy | Base conditions, single recursive calls, numbers, arrays, and strings. | [Easy Practice Exercises](excercises/recursion-easy.md) |
+| 🟡 Medium | Recursive results, multiple recursive calls, subsequences, and problem decomposition. | [Medium Practice Exercises](excercises/recursion-medium.md) |
+| 🔴 Hard | Multiple choices, combinations, permutations, and backtracking. | [Hard Practice Exercises](excercises/recursion-hard.md) |
 
 **Practice Guidelines:**
 
 - Understand the problem before writing code.
-- First identify whether the problem can be broken into smaller subproblems.
-- Identify the base condition.
-- Define what each recursive call should accomplish.
-- Trace recursive calls manually before implementation.
-- Draw the call stack to understand execution.
+- Identify the smallest valid input and define the base condition.
+- Determine the current state and how it changes in each recursive call.
+- Express the problem in terms of a smaller subproblem.
+- Identify whether one or multiple recursive calls are required.
+- Trace the calls and return flow manually.
+- Draw the recursive call structure when multiple branches are involved.
 - Try solving independently before looking at solutions.
 - Analyze time and space complexity.
 
@@ -76,33 +82,34 @@ Practice problems are organized by difficulty.
 
 Recursion is a fundamental problem-solving technique used in many coding interview topics.
 
-It is particularly important when solving problems involving:
+It is particularly useful when solving problems involving:
 
-- Trees and hierarchical data structures.
+- Breaking a problem into smaller subproblems.
 - Divide and conquer algorithms.
+- Searching and processing arrays or strings.
+- Generating subsequences, combinations, and permutations.
 - Backtracking and exhaustive search.
-- Combinations and permutations.
-- Graph traversal.
-- Nested data structures.
+- Tree and graph algorithms.
 
-We will focus on developing recursive thinking first and gradually apply it to different data structures and coding interview problems.
+**Course boundary:** This course focuses on recursion fundamentals, recursive execution, problem-solving patterns, and general recursion exercises. Tree-specific recursive traversals and tree-based problems will be covered in the Trees course.
 
 > Remember: The goal is not to memorize recursive solutions. Focus on identifying the smaller problem, defining the base condition, and understanding how recursive calls work together.
 
 ## ✅ Completion Checklist
 
 - [ ] Understand what recursion is and why it is useful.
-- [ ] Identify problems suitable for recursion.
-- [ ] Understand base conditions and recursive relationships.
-- [ ] Trace recursive function execution.
-- [ ] Understand how the call stack works.
-- [ ] Solve basic recursive problems involving numbers.
+- [ ] Understand normal program execution, stack, and heap.
+- [ ] Explain how recursive calls are stored and executed.
+- [ ] Identify base conditions and recursive relationships.
+- [ ] Trace recursive execution and stack unwinding.
+- [ ] Understand pre-call and post-call execution.
+- [ ] Solve problems involving a single recursive call.
+- [ ] Understand multiple recursive calls and branching.
 - [ ] Apply recursion to arrays and strings.
-- [ ] Understand recursive problem-solving patterns.
-- [ ] Solve problems involving multiple recursive calls.
+- [ ] Solve problems using combinations, permutations, and backtracking.
 - [ ] Analyze time and space complexity.
-- [ ] Solve Easy, Medium and Hard exercises.
+- [ ] Complete Easy, Medium, and Hard exercises.
 
 ---
 
-**Learning Goal:** Develop the ability to think recursively, break complex problems into smaller subproblems, and independently solve recursive coding interview problems.
+**Learning Goal:** Develop the ability to think recursively, break complex problems into smaller subproblems, and independently derive solutions to recursion-based coding interview problems.
