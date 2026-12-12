@@ -145,6 +145,14 @@ Answer these questions:
 - [ ] I understand how results return from multiple calls.
 - [ ] I can identify repeated calculations.
 
-## 9. Learning Outcome
+## 10. Recursion Practice Problems
+
+Strengthen your understanding by solving one problem from each difficulty level:
+
+- 🟢 **Easy:** [Recursion Easy Practice Exercises](excercises/recursion-easy.md)
+- 🟡 **Medium:** [Recursion Medium Practice Exercises](excercises/recursion-medium.md)
+- 🔴 **Hard:** [Recursion Hard Practice Exercises](excercises/recursion-hard.md)
+
+## 11. Learning Outcome
 
 The goal is to understand how one function invocation can generate multiple recursive branches and how each branch contributes to the final result.
