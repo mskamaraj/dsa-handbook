@@ -2,11 +2,11 @@
 
 ## 1. Pattern
 
-Tree Path Tracking is used when a problem requires maintaining information about the path from the root to the current node. We carry information such as a running sum or a list of node values while traversing the tree, and use it to check conditions at leaf nodes or along a path.
+Tree Path Tracking is used when we need to pass information from a parent node to its child nodes while traversing the tree. For example, while finding root-to-leaf paths, we keep track of the nodes visited along the way and print the path when we reach a leaf node.
 
-## 2. Solution: Path Sum
+## 2. Solution: Print All Root-to-Leaf Paths
 
-**Problem:** Given the root of a Binary Tree and a target sum, determine whether there is a root-to-leaf path whose node values add up to the target sum.
+**Problem:** Given the root of a Binary Tree, print all paths from the root node to every leaf node.
 
 Consider this example:
 
@@ -18,52 +18,59 @@ Consider this example:
       2   3
 ```
 
-**Target Sum:** `17`
+**How do we find the paths?**
 
-**How do we solve this problem?**
+- Start at node `10` and add it to the path.
+- Move to node `5` and add it to the path.
+- Move to node `2`. Since it is a leaf, print the path `10 → 5 → 2`.
+- Backtrack to node `5` and explore node `3`.
+- Since `3` is a leaf, print the path `10 → 5 → 3`.
+- Backtrack to node `10` and explore node `8`.
+- Since `8` is a leaf, print the path `10 → 8`.
 
-- Start at the root node `10`.
-- Subtract `10` from the target sum. Remaining sum is `7`.
-- Move to the left child `5`. Remaining sum is `2`.
-- Move to the left child `2`.
-- Since `2` is a leaf node and the remaining sum is `2`, we found a valid path.
+**Output:**
 
-The path is **10 → 5 → 2**, and its sum is **17**.
+```text
+10 → 5 → 2
+10 → 5 → 3
+10 → 8
+```
 
 **Python Solution:**
 
 ```python
-def has_path_sum(root: Node, target: int) -> bool:
+def print_paths(root: Node):
+    def traverse(node, path):
+        if node is None:
+            return
 
-    if root is None:
-        return False
+        path.append(node.data)
 
-    if root.left is None and root.right is None:
-        return target == root.data
+        if node.left is None and node.right is None:
+            print(path)
+        else:
+            traverse(node.left, path)
+            traverse(node.right, path)
 
-    remaining = target - root.data
+        path.pop()
 
-    return (
-        has_path_sum(root.left, remaining)
-        or has_path_sum(root.right, remaining)
-    )
+    traverse(root, [])
 ```
 
 **How does the solution work?**
 
-1. Return `False` if the node is `None`.
-2. At a leaf node, check whether its value matches the remaining target.
-3. Subtract the current node's value from the target.
-4. Recursively check the left and right subtrees.
-5. Return `True` if either subtree contains a valid path.
+1. Add the current node's value to the path.
+2. If the node is a leaf, print the path.
+3. Otherwise, traverse the left and right children.
+4. Remove the current node from the path before returning (backtracking).
 
 ## 3. Exercises to Practice
 
-1. **Print Root-to-Leaf Paths:** Print all paths from the root to every leaf node.
-2. **All Path Sum:** Find all root-to-leaf paths whose node values add up to a given target sum.
+1. **Path Sum:** Check whether a root-to-leaf path exists with a given sum.
+2. **All Path Sum:** Find all root-to-leaf paths whose values add up to a target sum.
 3. **Maximum Path Sum:** Find the maximum sum among all root-to-leaf paths.
-4. **Count Path Sum:** Count the number of root-to-leaf paths whose values add up to a given target.
-5. **Longest Root-to-Leaf Path:** Find the longest path from the root to any leaf node.
+4. **Count Paths:** Count the number of root-to-leaf paths.
+5. **Longest Path:** Find the longest root-to-leaf path.
 
 ## 4. Solutions to Practice Exercises
 
