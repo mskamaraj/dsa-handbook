@@ -1,305 +1,328 @@
 # Tree Problem-Solving Patterns
 
-## 1. Introduction
+This chapter covers eight common patterns used to solve Binary Tree and Binary Search Tree problems. For each pattern, understand the idea, study one solution, and then practise related problems.
 
-Knowing how to create a Binary Tree, perform DFS and BFS traversals, and work with a Binary Search Tree is the foundation.
+## 1. Subtree-Based Recursion
 
-The next step is learning how to apply these concepts to solve coding interview problems.
+### Pattern
 
-Tree problems may look different, but many of them follow a small set of recurring problem-solving patterns. Recognizing these patterns helps you decide:
+Solve a problem by finding the results of the left and right subtrees, then combine them with the current node to get the answer.
 
-- Which traversal technique to use.
-- Whether to use recursion or iteration.
-- What information to maintain while visiting nodes.
-- What information to return from a subtree.
-- How to combine results from left and right subtrees.
+### Solution: Find Maximum Depth
 
-**Goal:** Learn to recognize common Tree problem-solving patterns and apply them independently to new problems.
+**Problem:** Find the maximum number of nodes along a path from the root to a leaf.
 
-## 2. A General Approach to Solving Tree Problems
+**Approach:** Find the depth of the left and right subtrees. Return one plus the larger depth. If the node is null, return zero.
 
-Before writing code, work through these questions:
+```java
+int maxDepth(Node root) {
+    if (root == null) {
+        return 0;
+    }
 
-1. **Understand the input:** Is it a Binary Tree, BST, or another tree structure?
-2. **Identify the expected output:** Do you need a value, a path, a count, a modified tree, or a Boolean result?
-3. **Look for clues:** Does the problem mention levels, paths, ancestors, ordering, height, or subtree properties?
-4. **Choose an approach:** DFS, BFS, or a BST-specific approach.
-5. **Define the node-level work:** What should happen when you visit a node?
-6. **Decide what information is needed:** Should a recursive call return a value, or should it update a shared result?
-7. **Check edge cases:** Empty tree, single node, missing child, skewed tree, and duplicate values where relevant.
-8. **Analyze complexity:** Count node visits and consider auxiliary data structures and recursion depth.
+    int left = maxDepth(root.left);
+    int right = maxDepth(root.right);
 
-## 3. Core Tree Problem-Solving Patterns
+    return 1 + Math.max(left, right);
+}
+```
 
-### 3.1 Subtree-Based Recursion
+### Exercises to Practice
 
-**Core idea:** Solve the problem for the left and right subtrees, then combine their results to solve it for the current node.
+1. Given a Binary Tree, count the total number of nodes.
+2. Given a Binary Tree, calculate the sum of all node values.
+3. Given a Binary Tree, find its minimum depth.
+4. Given a Binary Tree, check whether it is height-balanced.
+5. Given a Binary Tree, find its diameter.
 
-This pattern is useful when the answer for a node depends on information from its children.
+## 2. Tree Path Tracking
 
-**Common clues:**
-- Find the height or size of a tree.
-- Calculate a property of every subtree.
-- Compare the left and right subtree.
-- Find the diameter or check whether a tree is balanced.
+### Pattern
 
-**Typical approach:**
+Traverse the tree while maintaining information about the path from the root to the current node, such as a running sum or a list of node values. Use this information when reaching a leaf or checking a path condition.
 
-1. Handle the base case, usually when the current node is null.
-2. Recursively solve the left subtree.
-3. Recursively solve the right subtree.
-4. Combine both results with the current node's information.
-5. Return the result to the parent call.
+### Solution: Path Sum
 
-**Representative problems:**
-- Find the maximum depth of a binary tree.
-- Count the number of nodes.
-- Check whether a binary tree is height-balanced.
-- Find the diameter of a binary tree.
+**Problem:** Determine whether the tree has a root-to-leaf path whose node values add up to a target sum.
 
-**Key learning:** Understand what each recursive call should return and how the parent uses those returned values.
+**Approach:** Subtract each visited node's value from the target. At a leaf, check whether the remaining target equals the leaf's value.
 
-### 3.2 Tree Path Tracking
+```java
+boolean hasPathSum(Node root, int target) {
+    if (root == null) {
+        return false;
+    }
 
-**Core idea:** Traverse the tree while maintaining information about the path from the root to the current node.
+    if (root.left == null && root.right == null) {
+        return target == root.val;
+    }
 
-The information may be a running sum, a list of visited node values, or another property of the current path.
+    int remaining = target - root.val;
 
-**Common clues:**
-- Root-to-leaf path.
-- Path sum.
-- Find all paths that satisfy a condition.
-- Determine whether a target exists along a path.
+    return hasPathSum(root.left, remaining)
+        || hasPathSum(root.right, remaining);
+}
+```
 
-**Typical approach:**
+### Exercises to Practice
 
-1. Start at the root.
-2. Add the current node's information to the path state.
-3. Check whether the current node satisfies the required destination condition, such as being a leaf.
-4. Explore the left and right children.
-5. Backtrack when returning from a child if using a shared path collection.
+1. Given a Binary Tree, print all root-to-leaf paths.
+2. Given a Binary Tree, find all root-to-leaf paths whose values add up to a target sum.
+3. Given a Binary Tree, find the maximum root-to-leaf path sum.
+4. Given a Binary Tree, count the root-to-leaf paths with a given sum.
+5. Given a Binary Tree, find the longest root-to-leaf path.
 
-**Representative problems:**
-- Check whether a root-to-leaf path has a target sum.
-- Return all root-to-leaf paths.
-- Find the maximum root-to-leaf path sum.
+## 3. Level-Based Processing (BFS)
 
-**Key learning:** Know when to carry information down the tree and when to undo a change during backtracking.
+### Pattern
 
-### 3.3 Level-Based Processing (BFS)
+Process nodes level by level using a Queue. This pattern is useful when a problem asks for information about each level, a specific depth, or the first node found at a particular level.
 
-**Core idea:** Process nodes level by level using a Queue.
+### Solution: Level Order Traversal
 
-This pattern is useful when the problem asks for information about a particular level or requires processing nodes in breadth-first order.
+**Problem:** Return the node values level by level from left to right.
 
-**Common clues:**
-- Level order.
-- Nodes at a given depth.
-- Average or maximum value at each level.
-- Minimum depth.
-- Right-side or left-side view of a tree.
+**Approach:** Add the root to a Queue. For each level, process the number of nodes currently in the Queue and add their children for the next level.
 
-**Typical approach:**
+```java
+List<List<Integer>> levelOrder(Node root) {
+    List<List<Integer>> result = new ArrayList<>();
 
-1. Add the root to a Queue.
-2. Capture the Queue size to identify the number of nodes at the current level.
-3. Process exactly that many nodes.
-4. Add their children to the Queue.
-5. Repeat until the Queue is empty.
+    if (root == null) {
+        return result;
+    }
 
-**Representative problems:**
-- Level Order Traversal.
-- Find the average value at each level.
-- Find the maximum value at each level.
-- Find the right-side view of a binary tree.
-- Find the minimum depth of a binary tree.
+    Queue<Node> queue = new LinkedList<>();
+    queue.offer(root);
 
-**Key learning:** The Queue maintains traversal order, while the captured level size separates one level from the next.
+    while (!queue.isEmpty()) {
+        int size = queue.size();
+        List<Integer> level = new ArrayList<>();
 
-### 3.4 BST Ordering-Based Search
+        for (int i = 0; i < size; i++) {
+            Node node = queue.poll();
+            level.add(node.val);
 
-**Core idea:** Use the Binary Search Tree ordering property to decide which subtree needs to be explored.
+            if (node.left != null) {
+                queue.offer(node.left);
+            }
+            if (node.right != null) {
+                queue.offer(node.right);
+            }
+        }
 
-Unlike a general Binary Tree, a BST can often eliminate half of the remaining search space at each step when it is balanced.
+        result.add(level);
+    }
 
-**Common clues:**
-- Search for a value in a BST.
-- Find minimum or maximum.
-- Find predecessor or successor.
-- Find the Kth smallest or largest value.
-- Find values within a range.
+    return result;
+}
+```
 
-**Typical approach:**
+### Exercises to Practice
 
-1. Compare the target value with the current node.
-2. If equal, the required node or value is found.
-3. If the target is smaller, explore the left subtree.
-4. If the target is larger, explore the right subtree.
-5. Stop when the value is found or the search reaches a null node.
+1. Given a Binary Tree, find the average value of nodes at each level.
+2. Given a Binary Tree, find the maximum value at each level.
+3. Given a Binary Tree, return the right-side view.
+4. Given a Binary Tree, find its minimum depth.
+5. Given a Binary Tree, return its zigzag level order traversal.
 
-**Representative problems:**
-- Search in a BST.
-- Find the minimum and maximum values.
-- Validate a BST.
-- Find the Kth smallest element in a BST.
-- Find the lowest common ancestor in a BST.
+## 4. BST Ordering-Based Search
 
-**Key learning:** Use the BST property to avoid visiting nodes that cannot contain the answer.
+### Pattern
 
-### 3.5 Tree Validation Using Constraints
+Use the Binary Search Tree property to decide which subtree to explore. If the target is smaller than the current node, search left; if it is larger, search right. This avoids visiting unnecessary nodes.
 
-**Core idea:** Verify whether every node satisfies a rule that may depend on its position in the tree or on constraints inherited from its ancestors.
+### Solution: Search in a BST
 
-Checking only the immediate parent-child relationship is not always sufficient.
+**Problem:** Find a node with the given target value in a Binary Search Tree.
 
-**Common clues:**
-- Validate whether a tree follows a defined ordering rule.
-- Check whether every node satisfies a range or structural condition.
-- Verify whether a tree has a required property.
+**Approach:** Compare the target with the current node and continue searching in the appropriate subtree.
 
-**Typical approach:**
+```java
+Node searchBST(Node root, int target) {
+    if (root == null || root.val == target) {
+        return root;
+    }
 
-1. Start with the allowed constraints for the root.
-2. Pass updated constraints to the left and right children.
-3. Check whether the current node satisfies its allowed range.
-4. Return false as soon as a violation is found.
+    if (target < root.val) {
+        return searchBST(root.left, target);
+    }
 
-**Representative problems:**
-- Validate a Binary Search Tree.
-- Check whether a tree is height-balanced.
-- Check whether a binary tree is complete.
+    return searchBST(root.right, target);
+}
+```
 
-**Key learning:** Understand the difference between checking a node locally and validating a property across the entire subtree.
+### Exercises to Practice
 
-### 3.6 Lowest Common Ancestor (LCA)
+1. Given a BST, find the minimum value.
+2. Given a BST, find the maximum value.
+3. Given a BST and a target, find its inorder successor.
+4. Given a BST, find the Kth smallest element.
+5. Given a BST and a range, return all values within that range.
 
-**Core idea:** Find the lowest node in a tree that is an ancestor of two given nodes.
+## 5. Tree Validation Using Constraints
 
-An ancestor of a node is any node on the path from the root to that node.
+### Pattern
 
-**Common clues:**
-- Find the common ancestor of two nodes.
-- Find the lowest shared parent.
-- Find the point where two root-to-node paths meet.
+Validate a tree by checking whether every node satisfies the rules allowed by its position. Some rules depend not only on the parent but also on constraints inherited from ancestors.
 
-**Typical approach:**
+### Solution: Validate a BST
 
-1. Start searching from the root.
-2. Check whether the current node matches either target.
-3. Search the left and right subtrees.
-4. If one target is found in each subtree, the current node is the lowest common ancestor.
-5. Otherwise, propagate the result found from the relevant subtree.
+**Problem:** Determine whether a Binary Tree satisfies the Binary Search Tree property.
 
-**Representative problems:**
-- Lowest Common Ancestor of a Binary Tree.
-- Lowest Common Ancestor of a Binary Search Tree.
+**Approach:** Pass a valid minimum and maximum range to each node. A node must be within that range. Update the range when moving to its children.
 
-**Key learning:** Understand how recursive results from the left and right subtrees help identify the common ancestor. The BST version can use its ordering property.
+```java
+boolean isValidBST(Node root) {
+    return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+}
 
-### 3.7 Tree Construction
+boolean validate(Node node, long min, long max) {
+    if (node == null) {
+        return true;
+    }
 
-**Core idea:** Reconstruct a tree from traversal sequences or other structural information.
+    if (node.val <= min || node.val >= max) {
+        return false;
+    }
 
-This pattern tests whether you understand how traversal order relates to tree structure.
+    return validate(node.left, min, node.val)
+        && validate(node.right, node.val, max);
+}
+```
 
-**Common clues:**
-- Construct a tree from preorder and inorder traversal.
-- Construct a tree from inorder and postorder traversal.
-- Build a tree from a level-order representation.
+### Exercises to Practice
 
-**Typical approach:**
+1. Given a Binary Tree, check whether it is height-balanced.
+2. Given a Binary Tree, check whether it is complete.
+3. Given a Binary Tree, check whether it is symmetric.
+4. Given a Binary Tree, check whether it is a valid BST.
+5. Given a Binary Tree, check whether it is a subtree of another tree.
 
-1. Identify which traversal provides the root.
-2. Locate the root in the other traversal sequence.
-3. Use the root's position to separate left and right subtree elements.
-4. Recursively construct the left and right subtrees.
-5. Connect the constructed subtrees to the root.
+## 6. Lowest Common Ancestor (LCA)
 
-**Representative problems:**
-- Construct a Binary Tree from Preorder and Inorder Traversal.
-- Construct a Binary Tree from Inorder and Postorder Traversal.
+### Pattern
 
-**Key learning:** Understand how traversal sequences describe the root and the boundaries of each subtree. For unique node values, preorder with inorder or postorder with inorder is sufficient to reconstruct a binary tree.
+Find the lowest node that is an ancestor of two given nodes. Search both subtrees; when the two targets are found on different sides, the current node is their lowest common ancestor.
 
-### 3.8 Tree Transformation
+### Solution: LCA in a Binary Tree
 
-**Core idea:** Modify the structure or values of a tree while preserving the required relationships.
+**Problem:** Given two nodes in a Binary Tree, find their lowest common ancestor. Assume both nodes exist in the tree.
 
-**Common clues:**
-- Invert or mirror a tree.
-- Flatten a tree.
-- Modify child pointers.
-- Convert a tree into another representation.
+**Approach:** If the current node is null or matches either target, return it. Search both subtrees. If both return a node, the current node is the LCA; otherwise, return the result found.
 
-**Typical approach:**
+```java
+Node lowestCommonAncestor(Node root, Node p, Node q) {
+    if (root == null || root == p || root == q) {
+        return root;
+    }
 
-1. Decide whether the transformation should happen before or after processing the children.
-2. Visit the required nodes using DFS or BFS.
-3. Update child references or node values.
-4. Ensure the transformed structure satisfies the problem requirements.
+    Node left = lowestCommonAncestor(root.left, p, q);
+    Node right = lowestCommonAncestor(root.right, p, q);
 
-**Representative problems:**
-- Invert a Binary Tree.
-- Flatten Binary Tree to Linked List.
-- Merge Two Binary Trees.
+    if (left != null && right != null) {
+        return root;
+    }
 
-**Key learning:** Understand how changing child references affects the tree structure and traversal.
+    return left != null ? left : right;
+}
+```
 
-## 4. Pattern Recognition Guide
+### Exercises to Practice
 
-Use the problem statement to identify a likely starting approach.
+1. Given a Binary Tree and two nodes, find their lowest common ancestor.
+2. Given a BST and two nodes, find their lowest common ancestor.
+3. Given a Binary Tree and two nodes, find the distance between them.
+4. Given a Binary Tree and a node, find its distance from the root.
+5. Given a Binary Tree and two nodes, find the path between them.
 
-| Problem statement clue | Pattern to consider |
-|---|---|
-| Height, depth, size, diameter | Subtree-based recursion |
-| Root-to-leaf path, path sum | Tree path tracking |
-| Level, depth, right-side view | Level-based processing (BFS) |
-| Search, minimum, maximum, Kth smallest | BST ordering |
-| Validate BST, balanced, complete | Tree validation |
-| Common ancestor of two nodes | Lowest Common Ancestor |
-| Build tree from traversal sequences | Tree construction |
-| Invert, flatten, merge | Tree transformation |
+## 7. Tree Construction
 
-A clue suggests a starting pattern; it does not guarantee that only one approach is valid. Understand the constraints before choosing the final solution.
+### Pattern
 
-## 5. How to Practice Each Pattern
+Construct a tree from traversal sequences by identifying the root and using its position in another traversal to separate the left and right subtrees. Repeat the same process recursively.
 
-For every pattern:
+### Solution: Construct a Tree from Preorder and Inorder
 
-1. Solve one problem with a guided walkthrough.
-2. Trace the solution using a small tree diagram.
-3. Implement the solution independently.
-4. Solve two or three related problems without looking at the solution.
-5. Explain why the selected pattern works.
-6. Analyze time and space complexity.
-7. Try a variation of the problem.
+**Problem:** Construct a Binary Tree from its preorder and inorder traversal arrays. Assume all node values are unique.
 
-Do not memorize the implementation. Focus on understanding the decisions that lead to the solution.
+**Approach:** The next preorder value is the root. Find that value in inorder to identify the left and right subtrees, then construct both recursively.
 
-## 6. Practice Progression
+```java
+int preIndex = 0;
+Map<Integer, Integer> inorderIndex = new HashMap<>();
 
-| Level | Focus | Suggested problems |
-|---|---|---|
-| Easy | Subtree recursion and path tracking | Maximum Depth, Count Nodes, Path Sum |
-| Easy–Medium | BFS and level-based processing | Level Order Traversal, Average of Levels, Minimum Depth |
-| Medium | BST and validation | Search in BST, Validate BST, Kth Smallest |
-| Medium | Tree properties and paths | Diameter, Balanced Tree, Root-to-Leaf Paths |
-| Medium | Ancestors and construction | Lowest Common Ancestor, Construct from Traversals |
-| Medium–Hard | Tree transformations | Invert Tree, Flatten Tree, Merge Trees |
+Node buildTree(int[] preorder, int[] inorder) {
+    for (int i = 0; i < inorder.length; i++) {
+        inorderIndex.put(inorder[i], i);
+    }
 
-## 7. Completion Checklist
+    return build(preorder, 0, inorder.length - 1);
+}
 
-- [ ] Identify when to use subtree-based recursion.
-- [ ] Solve problems by maintaining root-to-node path information.
-- [ ] Apply BFS for level-based problems.
-- [ ] Use BST ordering to optimize search.
-- [ ] Validate tree properties using constraints.
-- [ ] Find the Lowest Common Ancestor.
-- [ ] Construct a tree from traversal sequences.
-- [ ] Transform a tree by modifying its structure.
-- [ ] Explain the selected approach and analyze its complexity.
-- [ ] Solve unfamiliar Tree problems independently.
+Node build(int[] preorder, int left, int right) {
+    if (left > right) {
+        return null;
+    }
+
+    int value = preorder[preIndex++];
+    Node root = new Node(value);
+    int mid = inorderIndex.get(value);
+
+    root.left = build(preorder, left, mid - 1);
+    root.right = build(preorder, mid + 1, right);
+
+    return root;
+}
+```
+
+### Exercises to Practice
+
+1. Construct a Binary Tree from preorder and inorder traversals.
+2. Construct a Binary Tree from inorder and postorder traversals.
+3. Construct a BST from a preorder traversal.
+4. Construct a Binary Tree from a level order representation.
+5. Given preorder and postorder traversals, determine whether a unique Binary Tree can be constructed.
+
+## 8. Tree Transformation
+
+### Pattern
+
+Change the structure or values of a tree to meet a required output. This may involve swapping child nodes, modifying links, or combining nodes from multiple trees.
+
+### Solution: Invert a Binary Tree
+
+**Problem:** Invert a Binary Tree by swapping the left and right child of every node.
+
+**Approach:** For each node, swap its children and recursively invert both subtrees.
+
+```java
+Node invertTree(Node root) {
+    if (root == null) {
+        return null;
+    }
+
+    Node temp = root.left;
+    root.left = root.right;
+    root.right = temp;
+
+    invertTree(root.left);
+    invertTree(root.right);
+
+    return root;
+}
+```
+
+### Exercises to Practice
+
+1. Given a Binary Tree, merge it with another Binary Tree.
+2. Given a Binary Tree, flatten it into a linked list in preorder.
+3. Given a Binary Tree, create its mirror image.
+4. Given a Binary Tree, remove all leaf nodes.
+5. Given a Binary Tree, replace each node's value with the sum of its subtree.
 
 ---
 
-**Learning Goal:** Develop the ability to recognize common Tree problem-solving patterns, select an appropriate approach, and independently solve new Tree-based coding interview problems.
+## Practice Reminder
+
+For each pattern, understand the idea, trace the worked solution, and then solve the exercises independently. Focus on recognizing why a pattern works rather than memorizing its code.
