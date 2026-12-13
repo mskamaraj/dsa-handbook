@@ -699,6 +699,14 @@ Implement all three DFS traversals using both recursive and iterative approaches
 - [ ] I understand the difference between the runtime call stack and an explicit Stack.
 - [ ] I can analyse traversal time and space complexity.
 
+## 8. DFS Practice Problems
+
+Strengthen your understanding by solving one problem from each difficulty level:
+
+- 🟢 **Easy:** [DFS Easy Practice Exercises](excercises/dfs-easy.md)
+- 🟡 **Medium:** [DFS Medium Practice Exercises](excercises/dfs-medium.md)
+- 🔴 **Hard:** [DFS Hard Practice Exercises](excercises/dfs-hard.md)
+
 ## Learning Goal
 
 Develop the ability to understand recursive tree navigation, trace the execution of DFS traversals, compare recursive and iterative approaches, and independently implement Preorder, Inorder and Postorder traversal.

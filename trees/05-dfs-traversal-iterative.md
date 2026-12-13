@@ -426,9 +426,9 @@ Implement the three DFS traversals and compare the outputs.
 
 Strengthen your understanding by solving one problem from each difficulty level:
 
-- 🟢 **Easy:** [BFS Easy Practice Exercises](excercises/bfs-easy.md)
-- 🟡 **Medium:** [BFS Medium Practice Exercises](excercises/bfs-medium.md)
-- 🔴 **Hard:** [BFS Hard Practice Exercises](excercises/bfs-hard.md)
+- 🟢 **Easy:** [DFS Easy Practice Exercises](excercises/dfs-easy.md)
+- 🟡 **Medium:** [DFS Medium Practice Exercises](excercises/dfs-medium.md)
+- 🔴 **Hard:** [DFS Hard Practice Exercises](excercises/dfs-hard.md)
 
 ---
 

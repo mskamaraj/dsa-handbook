@@ -343,6 +343,14 @@ Use the following binary tree:
 - [ ] I can implement recursive Level Order Traversal and separate nodes by level.
 - [ ] I understand the time and space complexity of recursive BFS.
 
+## 7. BFS Practice Problems
+
+Strengthen your understanding by solving one problem from each difficulty level:
+
+- 🟢 **Easy:** [BFS Easy Practice Exercises](excercises/bfs-easy.md)
+- 🟡 **Medium:** [BFS Medium Practice Exercises](excercises/bfs-medium.md)
+- 🔴 **Hard:** [BFS Hard Practice Exercises](excercises/bfs-hard.md)
+
 ## Learning Goal
 
 Develop the ability to understand BFS execution, use recursion to process nodes in Queue order, and independently implement iterative BFS, recursive BFS and recursive Level Order Traversal.

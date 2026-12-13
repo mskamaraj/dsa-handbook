@@ -413,7 +413,7 @@ Implement BFS traversal and compare its output with the three DFS traversal outp
 - [ ] I understand the time and space complexity of BFS.
 - [ ] I can solve basic tree problems using BFS.
 
-## 10. DFS Practice Problems
+## 10. BFS Practice Problems
 
 Strengthen your understanding by solving one problem from each difficulty level:
 
