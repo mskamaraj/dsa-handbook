@@ -24,7 +24,8 @@ By the end of this chapter, you should be able to:
 - Understand Binary Trees and Binary Search Trees (BST).
 - Implement Tree traversals using recursion and iteration.
 - Apply BFS and DFS techniques.
-- Solve common Tree-based coding problems.
+- Recognize common Tree problem-solving patterns.
+- Solve Tree-based coding problems independently.
 - Analyze time and space complexity.
 
 ## 📋 Prerequisites
@@ -39,26 +40,28 @@ Before starting this chapter, you should understand:
 
 ## 🗺️ Chapter Roadmap
 
-| No. | Topic                    | What You Will Learn                                   | Course Content |
-| --: | ------------------------ | ----------------------------------------------------- | -------------- |
-|  01 | [Tree Fundamentals](01-introduction.md) | Introduction, terminology and applications | [Open](01-introduction.md) |
-|  02 | [Types of Trees](02-types-of-tree.md) | Common Tree types and their applications | [Open](02-types-of-tree.md) |
-|  03 | [Binary Tree](03-binary-tree.md) | Structure, properties and representation | [Open](03-binary-tree.md) |
-|  04 | [Binary Search Tree](04-binary-search-tree.md) | Properties, searching, insertion and deletion | [Open](04-binary-search-tree.md) |
-|  05 | [DFS Traversal](05-dfs-traversal.md) | Iterative depth-first traversal | [Open](05-dfs-traversal.md) |
-|  06 | BFS and DFS | Breadth-First and Depth-First Search | Coming soon |
-|  07 | Problem-Solving Patterns | Common Tree problem-solving approaches | Coming soon |
-|  08 | Complexity Analysis | Time and space complexity | Coming soon |
+| No. | Topic | What You Will Learn | Course Content |
+| --: | --- | --- | --- |
+| 01 | [Tree Fundamentals](01-introduction.md) | Introduction, terminology and applications | [Open](01-introduction.md) |
+| 02 | [Types of Trees](02-types-of-tree.md) | Common Tree types and their applications | [Open](02-types-of-tree.md) |
+| 03 | [Binary Tree](03-binary-tree.md) | Structure, properties and representation | [Open](03-binary-tree.md) |
+| 04 | [Binary Search Tree](04-binary-search-tree.md) | Properties, searching, insertion and deletion | [Open](04-binary-search-tree.md) |
+| 05 | [DFS Traversal – Iterative](05-dfs-traversal-iterative.md) | Iterative depth-first traversal using a Stack | [Open](05-dfs-traversal-iterative.md) |
+| 06 | [BFS Traversal – Iterative](06-bfs-traversal-iterative.md) | Breadth-first and level-order traversal using a Queue | [Open](06-bfs-traversal-iterative.md) |
+| 07 | [DFS Traversal – Recursion](07-dfs-traversal-recursion.md) | Recursive preorder, inorder and postorder traversal | [Open](07-dfs-traversal-recursion.md) |
+| 08 | [BFS Traversal – Recursion](08-bfs-traversal-recursion.md) | Recursive BFS and level-order traversal | [Open](08-bfs-traversal-recursion.md) |
+| 09 | [Tree Problem-Solving Patterns](09-tree-problem-solving-patterns.md) | Recognize and apply common patterns to solve Tree problems | [Open](09-tree-problem-solving-patterns.md) |
+| 10 | Complexity Analysis | Analyze time and space complexity of Tree operations and algorithms | Coming soon |
 
 ## 💻 Exercises and Practice
 
 Practice problems are organized by difficulty:
 
-| Difficulty | Learning Focus                                   |
-| ---------- | ------------------------------------------------ |
-| 🟢 Easy    | Tree terminology, structure and basic traversals |
-| 🟡 Medium  | Recursion, BFS, DFS and Tree properties         |
-| 🔴 Hard    | Complex Tree problems and optimized solutions   |
+| Difficulty | Learning Focus |
+| ---------- | --- |
+| 🟢 Easy | Tree terminology, structure and basic traversals |
+| 🟡 Medium | Recursion, BFS, DFS and Tree properties |
+| 🔴 Hard | Complex Tree problems and optimized solutions |
 
 **Practice Guidelines:**
 
@@ -87,9 +90,10 @@ Other Tree types such as Heap, Trie, B-Tree and B+ Tree are included for concept
 - [ ] Implement iterative Tree traversals.
 - [ ] Understand BFS and DFS.
 - [ ] Implement Binary Search Tree operations.
+- [ ] Recognize and apply common Tree problem-solving patterns.
 - [ ] Solve Easy, Medium and Hard exercises.
 - [ ] Analyze time and space complexity.
 
 ---
 
-**Learning Goal:** Develop the ability to understand Tree structures, select suitable traversal techniques, and independently solve Tree-based coding interview problems.
+**Learning Goal:** Develop the ability to understand Tree structures, select suitable traversal techniques, recognize problem-solving patterns, and independently solve Tree-based coding interview problems.
