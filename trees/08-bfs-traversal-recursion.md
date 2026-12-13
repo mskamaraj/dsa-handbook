@@ -31,7 +31,7 @@ To achieve BFS iteratively, we use:
 
 In this lesson, we will understand how recursion can replace the loop while the Queue continues to maintain the level-order traversal.
 
-## Step 1 – Understand Iterative BFS
+## 2 Understand Iterative BFS
 
 We start by adding the root node to the Queue.
 
@@ -42,7 +42,7 @@ For every node removed from the Queue:
 3. Add its right child to the Queue, if available.
 4. Continue until the Queue is empty.
 
-### Iterative approach – Using a while loop
+### Step 1 - Iterative approach – Using a while loop
 
 ```java
 void bfs(Node root) {
@@ -99,7 +99,7 @@ The idea is simple:
 4. Add its left and right children.
 5. Call the same function again.
 
-### Recursive approach – Using function calls
+### Step 3 - Recursive approach – Using function calls
 
 ```java
 void bfsRecursive(Queue<Node> queue) {
@@ -140,7 +140,7 @@ When the Queue becomes empty, the base condition stops the recursion.
 
 **Important:** Recursion does not replace the Queue. The Queue is still required to maintain BFS order.
 
-## Step 3 – Trace the Recursive BFS Execution
+## Step 4 – Trace the Recursive BFS Execution
 
 Consider the same binary tree:
 
@@ -169,7 +169,7 @@ The recursive function processes one node at a time.
 
 Notice that the Queue determines which node is processed next. Recursion simply continues the processing until the Queue is empty.
 
-## Step 4 – Level Order Traversal
+## 3 – Understand Level Order Traversal
 
 BFS traversal is also known as **Level Order Traversal** because we visit nodes level by level, from left to right.
 
@@ -195,7 +195,44 @@ The overall traversal sequence is the same as BFS:
 
 `10 → 20 → 30 → 40 → 50 → 60 → 70`
 
-### Recursive approach – Process one level at a time
+### Step 1 - Iterative approach
+
+```java
+public void levelOrderTraversal(TreeNode root) {
+
+    if (root == null) {
+        return;
+    }
+
+    Queue<TreeNode> queue = new ArrayDeque<>();
+    queue.offer(root);
+
+    while (!queue.isEmpty()) {
+
+        // Capture the number of nodes at the current level
+        int levelSize = queue.size();
+
+        for (int i = 0; i < levelSize; i++) {
+
+            TreeNode current = queue.poll();
+
+            System.out.print(current.data + " ");
+
+            if (current.left != null) {
+                queue.offer(current.left);
+            }
+
+            if (current.right != null) {
+                queue.offer(current.right);
+            }
+        }
+
+        System.out.println();
+    }
+}
+```
+
+### Step 2 - Recursive approach 
 
 To print nodes level by level, we need to know how many nodes are currently in the Queue. We process exactly those nodes before moving to the next level.
 
@@ -247,7 +284,7 @@ The `levelSize` captures how many nodes belong to the current level. The helper 
 
 **Key takeaway:** BFS and Level Order Traversal use the same Queue-based navigation. Level Order Traversal additionally tracks the number of nodes at each level so we can separate the output by level.
 
-## Step 5 – Compare Iterative and Recursive BFS
+## 3 Compare Iterative and Recursive BFS
 
 | Iterative BFS | Recursive BFS |
 |---|---|
@@ -256,7 +293,7 @@ The `levelSize` captures how many nodes belong to the current level. The helper 
 | Uses a Queue | Uses a Queue |
 | No recursive call stack | Uses runtime call stack |
 
-### Time and Space Complexity
+## 4 Time and Space Complexity
 
 Let N represent the total number of nodes and W represent the maximum width of the tree.
 
@@ -272,7 +309,7 @@ In recursive BFS, each function call remains suspended until the next recursive 
 
 **Important:** Recursive BFS is useful for understanding how recursion can replace iteration. However, iterative BFS is generally more space-efficient because it does not create a recursive call stack.
 
-## 6. Hands-on Practice
+## 5. Hands-on Practice
 
 Use the following binary tree:
 
@@ -294,7 +331,7 @@ Use the following binary tree:
 
 **Exercise 5:** Compare the iterative and recursive execution sequences.
 
-## 7. Completion Checklist
+## 6. Completion Checklist
 
 - [ ] I understand why BFS uses a Queue.
 - [ ] I understand FIFO (First In, First Out).
