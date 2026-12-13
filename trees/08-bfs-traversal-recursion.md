@@ -169,7 +169,85 @@ The recursive function processes one node at a time.
 
 Notice that the Queue determines which node is processed next. Recursion simply continues the processing until the Queue is empty.
 
-## Step 4 – Compare Iterative and Recursive BFS
+## Step 4 – Level Order Traversal
+
+BFS traversal is also known as **Level Order Traversal** because we visit nodes level by level, from left to right.
+
+For the example tree, the levels are:
+
+```text
+Level 0:          10
+
+Level 1:       20    30
+
+Level 2:     40  50  60  70
+```
+
+**Level Order output:**
+
+```text
+10
+20 30
+40 50 60 70
+```
+
+The overall traversal sequence is the same as BFS:
+
+`10 → 20 → 30 → 40 → 50 → 60 → 70`
+
+### Recursive approach – Process one level at a time
+
+To print nodes level by level, we need to know how many nodes are currently in the Queue. We process exactly those nodes before moving to the next level.
+
+```java
+void levelOrderRecursive(Queue<Node> queue) {
+    if (queue.isEmpty()) {
+        return;
+    }
+
+    int levelSize = queue.size();
+
+    processLevel(queue, levelSize);
+
+    levelOrderRecursive(queue);
+}
+
+void processLevel(Queue<Node> queue, int remaining) {
+    if (remaining == 0) {
+        System.out.println();
+        return;
+    }
+
+    Node current = queue.poll();
+
+    System.out.print(current.value + " ");
+
+    if (current.left != null) {
+        queue.offer(current.left);
+    }
+
+    if (current.right != null) {
+        queue.offer(current.right);
+    }
+
+    processLevel(queue, remaining - 1);
+}
+```
+
+To start:
+
+```java
+Queue<Node> queue = new ArrayDeque<>();
+queue.offer(root);
+
+levelOrderRecursive(queue);
+```
+
+The `levelSize` captures how many nodes belong to the current level. The helper processes exactly that many nodes, adding their children to the Queue for the next level.
+
+**Key takeaway:** BFS and Level Order Traversal use the same Queue-based navigation. Level Order Traversal additionally tracks the number of nodes at each level so we can separate the output by level.
+
+## Step 5 – Compare Iterative and Recursive BFS
 
 | Iterative BFS | Recursive BFS |
 |---|---|
@@ -194,7 +272,7 @@ In recursive BFS, each function call remains suspended until the next recursive 
 
 **Important:** Recursive BFS is useful for understanding how recursion can replace iteration. However, iterative BFS is generally more space-efficient because it does not create a recursive call stack.
 
-## 5. Hands-on Practice
+## 6. Hands-on Practice
 
 Use the following binary tree:
 
@@ -216,7 +294,7 @@ Use the following binary tree:
 
 **Exercise 5:** Compare the iterative and recursive execution sequences.
 
-## 6. Completion Checklist
+## 7. Completion Checklist
 
 - [ ] I understand why BFS uses a Queue.
 - [ ] I understand FIFO (First In, First Out).
@@ -224,10 +302,12 @@ Use the following binary tree:
 - [ ] I can replace the loop with recursive function calls.
 - [ ] I understand why the Queue is still required in recursive BFS.
 - [ ] I can trace the Queue after processing each node.
+- [ ] I understand why BFS is also called Level Order Traversal.
+- [ ] I can implement recursive Level Order Traversal and separate nodes by level.
 - [ ] I understand the time and space complexity of recursive BFS.
 
 ## Learning Goal
 
-Develop the ability to understand BFS execution, use recursion to process nodes in Queue order, and independently implement iterative and recursive BFS traversal.
+Develop the ability to understand BFS execution, use recursion to process nodes in Queue order, and independently implement iterative BFS, recursive BFS and recursive Level Order Traversal.
 
 **Remember:** The Queue maintains the level-order traversal. Recursion replaces the loop that repeatedly processes the Queue.
