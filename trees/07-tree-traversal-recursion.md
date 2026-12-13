@@ -40,13 +40,21 @@ Finally, we will apply this understanding to Preorder, Inorder and Postorder tra
 **Our goal:** Understand the common DFS navigation mechanism and how changing the position of the processing operation produces three different traversal orders.
 
 
-## 2. Step 1 – Reach the Leftmost Node
+## Step 1 – Reach the Leftmost Node
 
 Let's start with a simple problem:
 
 **How do we reach the leftmost node starting from the root?**
 
 We can repeatedly follow the left child until there are no more left children.
+
+```text
+             10
+           /    \
+         20      30
+        /  \    /  \
+       40  50  60  70
+```
 
 ### Iterative approach – Using a while loop
 
@@ -58,7 +66,6 @@ void traverseLeft(Node node) {
     }
 }
 ```
-![Binary Tree Iteration ](diagrams/binary-tree-iterative.png)
 
 Here is how the loop works:
 
@@ -82,9 +89,7 @@ void traverseLeft(Node node) {
     if (node == null) {
         return;
     }
-
     System.out.println(node.value);
-
     traverseLeft(node.left);
 }
 ```
@@ -105,23 +110,21 @@ Each recursive call moves one level down the tree.
 
 When the function receives null, the base condition is satisfied and the function returns.
 
-### Correlate the iterative and recursive approaches
-
-| Iterative approach | Recursive approach |
-|---|---|
-| `while (node != null)` | `if (node == null) return` |
-| `node = node.left` | `traverseLeft(node.left)` |
-| Next loop iteration | Next function invocation |
-
 **Key takeaway:** A while loop repeatedly executes the same logic. Recursion achieves the same repetition by calling the function again with a smaller part of the problem.
 
 Both approaches reach the leftmost node.
 
-## 3. Step 2 – How Do We Return to the Previous Node?
+## Step 2 – How Do We Return to the Previous Node?
 
-We have successfully reached node 40.
+In Step1, we have successfully reached node 40. Now consider the next requirement:
 
-Now consider the next requirement:
+```text
+             10
+           /    \
+         20      30
+        /  \    /  \
+       40  50  60  70
+```
 
 **How do we return to node 20 and then to node 10?**
 
@@ -159,12 +162,12 @@ void traverseLeftAndReturn(Node root) {
 
 Let's understand the Stack:
 
-| Operation | Stack (bottom to top) |
+| Operation | Stack (top to bottom) |
 |---|---|
 | Push 10 | 10 |
-| Push 20 | 10, 20 |
-| Push 40 | 10, 20, 40 |
-| Pop | 10, 20 |
+| Push 20 | 20, 10 |
+| Push 40 | 40, 20, 10 |
+| Pop | 20, 10 |
 | Pop | 10 |
 | Pop | Empty |
 
@@ -187,10 +190,9 @@ void traverseLeft(Node node) {
     if (node == null) {
         return;
     }
-
     System.out.println(node.value);
-
     traverseLeft(node.left);
+    System.out.println(node.value);
 }
 ```
 
@@ -233,7 +235,7 @@ We don't have to explicitly push or pop nodes. The runtime manages the function 
 
 **Important concept:** Recursion does not eliminate the Stack. It uses the runtime call stack automatically, whereas iterative traversal requires us to manage an explicit Stack when we need to remember previous nodes.
 
-## 4. Step 3 – Explore the Right Subtree
+## Step 3 – Explore the Right Subtree
 
 Now we understand two important things:
 
@@ -255,7 +257,6 @@ void traverse(Node node) {
     if (node == null) {
         return;
     }
-
     traverse(node.left);
 
     // Execution resumes here after the left subtree completes.
@@ -309,7 +310,7 @@ The same process is applied at every node.
 
 This is the foundation of recursive DFS traversal.
 
-## 5. Step 4 – Understanding the Three DFS Traversals
+## 2. Understanding the Three DFS Traversals
 
 We now understand how to navigate through the tree.
 
@@ -327,7 +328,7 @@ These positions give us Preorder, Inorder and Postorder traversal.
 
 ---
 
-## 6. Preorder Traversal – Root, Left, Right
+## 2.1 Preorder Traversal – Root, Left, Right
 
 In Preorder traversal, we process the current node first, then explore its left subtree, followed by its right subtree.
 
@@ -354,36 +355,38 @@ The numbers indicate the order in which nodes are visited.
 We can use an explicit Stack to maintain the nodes that are yet to be explored.
 
 ```java
-void preorderIterative(Node root) {
-    if (root == null) {
-        return;
-    }
+public void preOrder(TreeNode root) {
 
-    Stack<Node> stack = new Stack<>();
-    stack.push(root);
+    Stack<TreeNode> stack = new Stack<>();
+    TreeNode current = root;
 
-    while (!stack.isEmpty()) {
-        Node node = stack.pop();
+    List<Integer> result = new ArrayList<>();
 
-        System.out.println(node.value);
+    while (current != null || !stack.isEmpty()) {
 
-        // Push right first so that left is processed first.
-        if (node.right != null) {
-            stack.push(node.right);
-        }
+        if (current != null) {
 
-        if (node.left != null) {
-            stack.push(node.left);
+            // Visit the node first
+            System.out.println(current.data)
+
+            // Remember the current node
+            stack.push(current);
+
+            // Explore the left subtree
+            current = current.left;
+
+        } else {
+
+            // Return to the previous node
+            current = stack.pop();
+
+            // Explore its right subtree
+            current = current.right;
         }
     }
 }
 ```
-
-Why do we push the right child first?
-
-A Stack follows LIFO (Last In, First Out).
-
-By pushing the right child first and then the left child, we ensure that the left child is processed first.
+We visit the current node immediately, before moving to its left child. Once the left subtree is completed, we return to the previous node using the Stack and explore its right subtree.
 
 ### Recursive approach – Using function calls
 
@@ -407,7 +410,7 @@ The current node is processed immediately when its function invocation starts.
 
 ---
 
-## 7. Inorder Traversal – Left, Root, Right
+## 2.2 Inorder Traversal – Left, Root, Right
 
 In Inorder traversal, we first explore the left subtree, then process the current node, and finally explore the right subtree.
 
@@ -491,7 +494,7 @@ This is where we process the node before exploring its right subtree.
 
 ---
 
-## 8. Postorder Traversal – Left, Right, Root
+## 2.3 Postorder Traversal – Left, Right, Root
 
 In Postorder traversal, we explore both the left and right subtrees before processing the current node.
 
@@ -513,37 +516,47 @@ The numbers indicate the order in which nodes are visited.
 40 → 50 → 20 → 60 → 70 → 30 → 10
 ```
 
-### Iterative approach – Using two Stacks
+### Iterative approach - Using a Stack
 
 One common iterative implementation uses two Stacks.
 
 ```java
-void postorderIterative(Node root) {
-    if (root == null) {
-        return;
-    }
+public void postOrder(TreeNode root) {
 
-    Stack<Node> first = new Stack<>();
-    Stack<Node> second = new Stack<>();
+    Stack<TreeNode> stack = new Stack<>();
 
-    first.push(root);
+    TreeNode current = root;
+    TreeNode lastVisited = null;
 
-    while (!first.isEmpty()) {
-        Node node = first.pop();
+    while (current != null || !stack.isEmpty()) {
 
-        second.push(node);
+        if (current != null) {
 
-        if (node.left != null) {
-            first.push(node.left);
+            // Remember the current node
+            stack.push(current);
+
+            // Explore the left subtree
+            current = current.left;
+
+        } else {
+
+            // Check the node at the top of the Stack
+            TreeNode node = stack.peek();
+
+            // Explore the right subtree if not visited
+            if (node.right != null && lastVisited != node.right) {
+
+                current = node.right;
+
+            } else {
+
+                // Both subtrees are completed. Visit the node.
+                System.out.println(node.data);
+
+                // Remember the last visited node
+                lastVisited = stack.pop();
+            }
         }
-
-        if (node.right != null) {
-            first.push(node.right);
-        }
-    }
-
-    while (!second.isEmpty()) {
-        System.out.println(second.pop().value);
     }
 }
 ```
@@ -572,7 +585,7 @@ The current node is processed only after both recursive calls complete.
 
 ---
 
-## 9. Compare the Three DFS Traversals
+## 3. Compare the Three DFS Traversals
 
 The navigation mechanism remains the same. Only the position of the processing statement changes.
 
@@ -605,13 +618,13 @@ All three implementations use the same recursive navigation structure.
 
 **The only difference is when we process the current node.**
 
-## 10. Recursive vs Iterative Traversal
+## 4. Recursive vs Iterative Traversal
 
 | Traversal | Recursive approach | Iterative approach |
 |---|---|---|
 | Preorder | Runtime call stack | One explicit Stack |
 | Inorder | Runtime call stack | One explicit Stack |
-| Postorder | Runtime call stack | Two Stacks (one common approach) |
+| Postorder | Runtime call stack | One explicit Stack |
 
 The key difference:
 
@@ -619,7 +632,7 @@ The key difference:
 - Iterative traversal uses an explicitly maintained Stack.
 - Both approaches can achieve the same traversal order.
 
-## 11. Time and Space Complexity
+## 5. Time and Space Complexity
 
 Let N represent the total number of nodes and H represent the height of the tree.
 
@@ -628,7 +641,7 @@ Let N represent the total number of nodes and H represent the height of the tree
 | Recursive DFS | O(N) | O(H) |
 | Iterative Preorder | O(N) | O(H) |
 | Iterative Inorder | O(N) | O(H) |
-| Iterative Postorder (two Stacks) | O(N) | O(N) |
+| Iterative Postorder | O(N) | O(N) |
 
 Every node is processed once, so the time complexity is O(N).
 
@@ -636,7 +649,7 @@ For recursive DFS, the maximum call-stack depth is proportional to the tree heig
 
 For iterative DFS, space usage depends on the number of nodes stored in the explicit Stack.
 
-## 12. Hands-on Practice
+## 6. Hands-on Practice
 
 ### Exercise 1 – Reach the Leftmost Node
 
@@ -671,7 +684,7 @@ Without executing the code, determine the output for:
 
 Implement all three DFS traversals using both recursive and iterative approaches.
 
-## 13. Completion Checklist
+## 7. Completion Checklist
 
 - [ ] I can reach the leftmost node using a while loop.
 - [ ] I can achieve the same movement using recursion.
