@@ -39,7 +39,7 @@ Consider this example:
 **Python Solution:**
 
 ```java
-private void traversal(Node node, Stack<Integer> path, List<List<Integer>> result) {
+private void rootToLeaf(Node node, Stack<Integer> path, List<List<Integer>> result) {
 
     if (node == null) {
         return;
@@ -51,8 +51,8 @@ private void traversal(Node node, Stack<Integer> path, List<List<Integer>> resul
         result.add(new ArrayList<>(path));
     }
 
-    traversal(node.left, path, result);
-    traversal(node.right, path, result);
+    rootToLeaf(node.left, path, result);
+    rootToLeaf(node.right, path, result);
 
     path.pop();
 }
