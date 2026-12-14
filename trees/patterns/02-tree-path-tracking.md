@@ -37,16 +37,8 @@ Consider this example:
 **Java Solution:**
 
 ```java
-public List<List<Integer>> rootToLeaf(Node root) {
-    List<List<Integer>> result = new ArrayList<>();
-    Stack<Integer> path = new Stack<>();
 
-    traversal(root, path, result);
-
-    return result;
-}
-
-private void traversal(Node node, Stack<Integer> path,
+private void rootToLeaf(Node node, Stack<Integer> path,
                        List<List<Integer>> result) {
     if (node == null) {
         return;
