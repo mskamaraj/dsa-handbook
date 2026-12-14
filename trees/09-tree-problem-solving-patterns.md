@@ -1,57 +1,42 @@
 # Tree Problem-Solving Patterns
 
-This chapter introduces eight common patterns for solving Binary Tree and Binary Search Tree problems. Before choosing an approach, understand what the problem is asking and look for clues in the problem statement.
+Tree problems become easier when you recognize the type of work the problem requires. Start by identifying the expected output, then use the clues below to choose a suitable pattern.
 
-## 1. How to Identify the Right Pattern
+## 1. Identify the Right Pattern
 
-Start by asking these questions:
+| Look for these clues in the problem | Pattern | Typical problems |
+|---|---|---|
+| The answer depends on results from the left and right subtrees. | [Subtree-Based Recursion](patterns/01-sub-tree.md) | Height, depth, node count, diameter |
+| You must carry or remember information along a root-to-node path. | [Tree Path Tracking](patterns/02-tree-path-tracking.md) | Root-to-leaf paths, path sum |
+| Nodes must be processed one level at a time. | [Level-Based Processing (BFS)](patterns/03-level-based-processing-bfs.md) | Level order, right-side view, minimum depth |
+| The input is a BST and its ordering helps narrow the search. | [BST Ordering-Based Search](patterns/04-bst-ordering-based-search.md) | Search, minimum, maximum, Kth smallest |
+| Every node must satisfy a rule based on its position or its ancestors. | [Tree Validation Using Constraints](patterns/05-tree-validation-using-constraints.md) | Validate BST, balanced tree, complete tree |
+| You need to find the lowest shared ancestor of two nodes. | [Lowest Common Ancestor (LCA)](patterns/06-lowest-common-ancestor.md) | LCA of two nodes |
+| You are given traversal sequences or structural information to build a tree. | [Tree Construction](patterns/07-tree-construction.md) | Build from preorder and inorder |
+| You need to change the tree's structure or node values. | [Tree Transformation](patterns/08-tree-transformation.md) | Invert, flatten, merge a tree |
 
-1. **What is the expected output?** A value, a path, a level-wise result, a modified tree, or a constructed tree?
-2. **Does the answer depend on both subtrees?** Consider Subtree-Based Recursion.
-3. **Do you need to remember the path from the root?** Consider Tree Path Tracking.
-4. **Does the problem ask about nodes level by level?** Consider BFS.
-5. **Is the input a BST?** Use its ordering property to guide the search.
-6. **Must every node satisfy a rule or constraint?** Consider Tree Validation.
-7. **Does the problem ask for a common ancestor?** Consider Lowest Common Ancestor.
-8. **Are you given traversal sequences to build a tree?** Consider Tree Construction.
-9. **Do you need to change the tree's links or values?** Consider Tree Transformation.
+These clues suggest a starting approach; they are not strict rules. A problem may fit more than one pattern. Check the input, expected output and constraints before choosing.
 
-### Pattern Recognition Guide
+## 2. Learn the Patterns
 
-| Problem statement clues | Pattern to consider |
-|---|---|
-| Height, depth, number of nodes, diameter | [Subtree-Based Recursion](patterns/01-sub-tree.md) |
-| Root-to-leaf path, path sum, path values | [Tree Path Tracking](patterns/02-tree-path-tracking.md) |
-| Level order, nodes at a level, right-side view | [Level-Based Processing (BFS)](patterns/03-level-based-processing-bfs.md) |
-| Search, minimum, maximum, Kth smallest in a BST | [BST Ordering-Based Search](patterns/04-bst-ordering-based-search.md) |
-| Validate BST, balanced tree, complete tree | [Tree Validation Using Constraints](patterns/05-tree-validation-using-constraints.md) |
-| Common ancestor of two nodes | [Lowest Common Ancestor (LCA)](patterns/06-lowest-common-ancestor.md) |
-| Build a tree from preorder, inorder or postorder | [Tree Construction](patterns/07-tree-construction.md) |
-| Invert, flatten, merge or modify a tree | [Tree Transformation](patterns/08-tree-transformation.md) |
+Each guide explains the core idea, walks through one example in Java, and provides exercises to practise.
 
-These clues help you identify a possible starting pattern. Some problems can be solved using more than one approach, so always consider the input, expected output and constraints before deciding.
+1. [Subtree-Based Recursion](patterns/01-sub-tree.md)
+2. [Tree Path Tracking](patterns/02-tree-path-tracking.md)
+3. [Level-Based Processing (BFS)](patterns/03-level-based-processing-bfs.md)
+4. [BST Ordering-Based Search](patterns/04-bst-ordering-based-search.md)
+5. [Tree Validation Using Constraints](patterns/05-tree-validation-using-constraints.md)
+6. [Lowest Common Ancestor (LCA)](patterns/06-lowest-common-ancestor.md)
+7. [Tree Construction](patterns/07-tree-construction.md)
+8. [Tree Transformation](patterns/08-tree-transformation.md)
 
-## 2. Patterns to Learn
-
-Learn each pattern in its own guide, study the worked Java example, and then practise the exercises.
-
-1. **[Subtree-Based Recursion](patterns/01-sub-tree.md)** – Solve the left and right subtrees, then combine their results at the current node.
-2. **[Tree Path Tracking](patterns/02-tree-path-tracking.md)** – Carry information from a parent node to its children while traversing the tree.
-3. **[Level-Based Processing (BFS)](patterns/03-level-based-processing-bfs.md)** – Process nodes level by level using a Queue.
-4. **[BST Ordering-Based Search](patterns/04-bst-ordering-based-search.md)** – Use the BST ordering property to decide which subtree to search.
-5. **[Tree Validation Using Constraints](patterns/05-tree-validation-using-constraints.md)** – Check whether every node satisfies the rules that apply to its position in the tree.
-6. **[Lowest Common Ancestor (LCA)](patterns/06-lowest-common-ancestor.md)** – Find the lowest node that is an ancestor of two given nodes.
-7. **[Tree Construction](patterns/07-tree-construction.md)** – Build a tree using traversal sequences or other structural information.
-8. **[Tree Transformation](patterns/08-tree-transformation.md)** – Modify a tree's structure or node values to meet a required result.
-
-## 3. How to Learn Each Pattern
+## 3. Practice Approach
 
 For each pattern:
 
 1. Understand the core idea.
-2. Walk through the sample problem and its Java solution.
-3. Trace how the solution processes the tree.
-4. Solve the practice problems independently.
-5. Review the solutions only after attempting the exercises.
+2. Trace the worked example.
+3. Try the exercises without looking at the solutions.
+4. Review your approach and identify what you can improve.
 
-**Learning Goal:** Develop the ability to recognize common Tree problem-solving patterns, choose an appropriate approach, and solve unfamiliar Tree problems independently.
+**Learning Goal:** Recognize common tree problem patterns, choose an appropriate approach, and solve unfamiliar problems independently.
