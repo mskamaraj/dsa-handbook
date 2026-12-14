@@ -137,3 +137,7 @@ public int minDepth(Node root) {
     return Math.min(left, right) + 1;
 }
 ```
+
+## 5. Additional Problems to Practice from geeksforgeeks
+1. **Transform to Sum Tree** - https://www.geeksforgeeks.org/problems/transform-to-sum-tree/1?source=explore 
+
