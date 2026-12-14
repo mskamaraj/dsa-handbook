@@ -38,23 +38,24 @@ Consider this example:
 
 **Python Solution:**
 
-```python
-def print_paths(root: Node):
-    def traverse(node, path):
-        if node is None:
-            return
+```java
+private void traversal(Node node, Stack<Integer> path, List<List<Integer>> result) {
 
-        path.append(node.data)
+    if (node == null) {
+        return;
+    }
 
-        if node.left is None and node.right is None:
-            print(path)
-        else:
-            traverse(node.left, path)
-            traverse(node.right, path)
+    path.push(node.data);
 
-        path.pop()
+    if (node.left == null && node.right == null) {
+        result.add(new ArrayList<>(path));
+    }
 
-    traverse(root, [])
+    traversal(node.left, path, result);
+    traversal(node.right, path, result);
+
+    path.pop();
+}
 ```
 
 **How does the solution work?**
