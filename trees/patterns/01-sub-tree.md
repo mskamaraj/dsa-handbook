@@ -31,22 +31,24 @@ Consider this example:
 
 The maximum depth is **4**, following the path `10 → 20 → 50 → 60`.
 
-**Python Solution:**
+**Java Solution:**
 
-```python
-def max_depth(root: Node) -> int:
-    if root is None:
-        return 0
+```java
+public int maxDepth(Node root) {
+    if (root == null) {
+        return 0;
+    }
 
-    left = max_depth(root.left)
-    right = max_depth(root.right)
+    int left = maxDepth(root.left);
+    int right = maxDepth(root.right);
 
-    return max(left, right) + 1
+    return Math.max(left, right) + 1;
+}
 ```
 
 **How does the solution work?**
 
-1. Return `0` when the node is `None`.
+1. Return `0` when the node is `null`.
 2. Recursively calculate the left subtree's depth.
 3. Recursively calculate the right subtree's depth.
 4. Return the larger depth plus `1` for the current node.
@@ -62,65 +64,76 @@ def max_depth(root: Node) -> int:
 
 ### 4.1 Count Leaf Nodes
 
-```python
-def count_leaf_nodes(root: Node) -> int:
-    if root is None:
-        return 0
+```java
+public int countLeafNodes(Node root) {
+    if (root == null) {
+        return 0;
+    }
 
-    if root.left is None and root.right is None:
-        return 1
+    if (root.left == null && root.right == null) {
+        return 1;
+    }
 
-    left = count_leaf_nodes(root.left)
-    right = count_leaf_nodes(root.right)
+    int left = countLeafNodes(root.left);
+    int right = countLeafNodes(root.right);
 
-    return left + right
+    return left + right;
+}
 ```
-
 
 ### 4.2 Count Nodes
 
-```python
-def count(root: Node) -> int:
-    if root is None:
-        return 0
+```java
+public int count(Node root) {
+    if (root == null) {
+        return 0;
+    }
 
-    left = count(root.left)
-    right = count(root.right)
+    int left = count(root.left);
+    int right = count(root.right);
 
-    return left + right + 1
+    return left + right + 1;
+}
 ```
 
 ### 4.3 Sum of Nodes
 
-```python
-def sum_of_nodes(root: Node) -> int:
-    if root is None:
-        return 0
+```java
+public int sumOfNodes(Node root) {
+    if (root == null) {
+        return 0;
+    }
 
-    left = sum_of_nodes(root.left)
-    right = sum_of_nodes(root.right)
+    int left = sumOfNodes(root.left);
+    int right = sumOfNodes(root.right);
 
-    return left + right + root.data
+    return left + right + root.data;
+}
 ```
 
 ### 4.4 Minimum Depth
 
-```python
-def min_depth(root: Node) -> int:
-    if root is None:
-        return 0
+```java
+public int minDepth(Node root) {
+    if (root == null) {
+        return 0;
+    }
 
-    if root.left is None and root.right is None:
-        return 1
+    if (root.left == null && root.right == null) {
+        return 1;
+    }
 
-    left = float('inf')
-    right = float('inf')
+    int left = Integer.MAX_VALUE;
+    int right = Integer.MAX_VALUE;
 
-    if root.left is not None:
-        left = min_depth(root.left)
+    if (root.left != null) {
+        left = minDepth(root.left);
+    }
 
-    if root.right is not None:
-        right = min_depth(root.right)
+    if (root.right != null) {
+        right = minDepth(root.right);
+    }
 
-    return min(left, right) + 1
+    return Math.min(left, right) + 1;
+}
 ```
