@@ -59,7 +59,6 @@ public void invertTree(Node root) {
 2. Swap the left and right children.
 3. Recursively invert the left subtree.
 4. Recursively invert the right subtree.
-5. Return the updated root.
 
 ## 3. Exercises to Practice
 
