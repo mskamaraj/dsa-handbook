@@ -39,9 +39,9 @@ Consider this example:
 **Java Solution:**
 
 ```java
-public Node invertTree(Node root) {
+public void invertTree(Node root) {
     if (root == null) {
-        return null;
+        return;
     }
 
     Node temp = root.left;
@@ -50,8 +50,6 @@ public Node invertTree(Node root) {
 
     invertTree(root.left);
     invertTree(root.right);
-
-    return root;
 }
 ```
 
