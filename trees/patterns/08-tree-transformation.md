@@ -156,8 +156,12 @@ public Node mirrorTree(Node root) {
     root.right = temp;
 
     mirrorTree(root.left);
-    mirrorTree(root.right);
+    mirrorTree(root.right); 
 
     return root;
 }
 ```
+
+## 5. Additional Problems to Practice from geeksforgeeks
+1. **Remove Half Nodes** - https://www.geeksforgeeks.org/problems/remove-half-nodes/1
+
