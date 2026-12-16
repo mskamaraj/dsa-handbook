@@ -161,4 +161,5 @@ public Node mirrorTree(Node root) {
 
 ## 5. Additional Problems to Practice from geeksforgeeks
 1. **Remove Half Nodes** - https://www.geeksforgeeks.org/problems/remove-half-nodes/1
+2. **Convert to Mirror Tree** - https://www.geeksforgeeks.org/problems/mirror-tree/1
 
