@@ -180,3 +180,5 @@ private boolean isSameTree(Node p, Node q) {
         && isSameTree(p.right, q.right);
 }
 ```
+## 5. Additional Problems to Practice from geeksforgeeks
+1. **Two Mirror Trees** - https://www.geeksforgeeks.org/problems/two-mirror-trees/1 
