@@ -172,6 +172,32 @@ Binary trees can have different structural properties depending on how their nod
 - Checking whether a binary tree is height-balanced.
 - Understanding why self-balancing search trees are useful.
 
+##### 2.2.1.6 Symmetric Tree
+
+**Definition:**
+
+A Symmetric Tree is a binary tree that is a mirror image of itself around its center. The left and right subtrees must have matching structures and node values in mirrored positions.
+
+**Example:**
+
+```text
+          10
+        /    \
+       20     20
+      / \    / \
+     30 40  40 30
+```
+
+**Key characteristics:**
+- The left and right subtrees are mirror images of each other.
+- Corresponding nodes must have the same values.
+- The structure of both subtrees must be mirrored.
+
+**Problem-solving applications:**
+- Checking whether a Binary Tree is symmetric.
+- Comparing two trees for mirror equality.
+- Practising recursive tree comparison and DFS traversal.
+
 #### 2.2.2 Binary Search Tree (BST)
 
 **Definition:** A Binary Search Tree is a Binary Tree where:
