@@ -22,6 +22,7 @@ By the end of this chapter, you should be able to:
 - Understand the Queue data structure and FIFO principle.
 - Explain Front and Rear.
 - Perform Enqueue, Dequeue, Peek, isEmpty and Size operations.
+- Implement a Queue using a circular array and a Linked List.
 - Understand common real-world applications of Queues.
 - Recognize Queue-based problem-solving patterns.
 - Use Queues and Deques to solve interview problems.
@@ -43,9 +44,10 @@ Before starting this chapter, you should understand:
 |---|---|---|---|
 | 01 | [Introduction to Queue](01-introduction.md) | Queue concept, FIFO principle, Front, Rear and applications | [Open](01-introduction.md) |
 | 02 | [Queue Operations](02-queue-operations.md) | Enqueue, Dequeue, Peek, isEmpty, Size and boundary conditions | [Open](02-queue-operations.md) |
-| 03 | [Queue Applications](03-queue-applications.md) | Scheduling, request processing, buffering and breadth-first traversal | [Open](03-queue-applications.md) |
-| 04 | [Queue Problem-Solving Patterns](04-queue-problem-solving-patterns.md) | Recognize and apply common Queue and Deque approaches | [Open](04-queue-problem-solving-patterns.md) |
-| 05 | [Queue Complexity Analysis](05-queue-complexity-analysis.md) | Analyze time and space complexity of Queue operations and algorithms | [Open](05-queue-complexity-analysis.md) |
+| 03 | [Queue Implementation](03-queue-implementation.md) | Implement Queue using a circular array and a Linked List | [Open](03-queue-implementation.md) |
+| 04 | [Queue Applications](04-queue-applications.md) | Scheduling, request processing, buffering and breadth-first traversal | [Open](04-queue-applications.md) |
+| 05 | [Queue Problem-Solving Patterns](05-queue-problem-solving-patterns.md) | Recognize and apply common Queue and Deque approaches | [Open](05-queue-problem-solving-patterns.md) |
+| 06 | [Queue Complexity Analysis](06-queue-complexity-analysis.md) | Analyze time and space complexity of Queue operations and algorithms | [Open](06-queue-complexity-analysis.md) |
 
 ## 💻 Exercises and Practice
 
@@ -85,6 +87,7 @@ Pay special attention to:
 - [ ] Understand the Queue data structure and FIFO principle.
 - [ ] Identify Front and Rear.
 - [ ] Understand Enqueue, Dequeue, Peek and isEmpty.
+- [ ] Implement Queue using a circular array and a Linked List.
 - [ ] Trace Queue operations and handle boundary conditions.
 - [ ] Understand common Queue applications.
 - [ ] Recognize Queue and Deque problem-solving patterns.
