@@ -94,16 +94,24 @@ Then follow this process:
 5. Trace the approach with a small example.
 6. Analyze time and space complexity.
 
-## 4. Hands-on Thinking
+## 4. Problems to Solve
 
-Identify the likely Stack pattern for each problem. Do not write code yet.
+Practice the problems in order of difficulty. Try to identify the Stack pattern before writing code.
 
-1. Check whether a string containing `()`, `{}` and `[]` has valid matching brackets.
-2. Find the next greater element for every element in an array.
-3. Find the number of days until a warmer temperature for each day.
-4. Remove consecutive duplicate characters from a string.
-5. Evaluate a postfix mathematical expression.
-6. Find the previous smaller element for every element in an array.
+| Difficulty | Practice Focus | Exercises |
+|---|---|---|
+| Easy | Stack operations, reversing data, matching brackets and basic processing | [Solve Easy Problems](excercises/stack-easy.md) |
+| Medium | Monotonic Stack, Stack design, expression evaluation and sequence processing | [Solve Medium Problems](excercises/stack-medium.md) |
+| Hard | Advanced Monotonic Stack, histogram, matrix and expression problems | [Solve Hard Problems](excercises/stack-hard.md) |
+
+**Practice Guidelines:**
+
+- Understand the problem and expected output before coding.
+- Identify what each Stack element represents.
+- Explain when to push and when to pop.
+- Trace the Stack with a small example.
+- Try solving independently before looking at solutions.
+- Analyze time and space complexity.
 
 ## Completion Checklist
 
@@ -113,8 +121,9 @@ Identify the likely Stack pattern for each problem. Do not write code yet.
 - [ ] Recognize reverse-processing problems.
 - [ ] Identify expression-processing problems.
 - [ ] Explain when to push and when to pop.
+- [ ] Solve the Easy, Medium and Hard Stack exercises.
 - [ ] Choose a suitable Stack approach for an unfamiliar problem.
 
-**Learning Outcome:** Recognize common Stack problem-solving patterns, identify when to push and pop elements, and select an appropriate approach before writing code.
+**Learning Outcome:** Recognize common Stack problem-solving patterns, identify when to push and pop elements, and independently solve Stack-based coding problems.
 
 **Next Chapter:** Stack Complexity Analysis – Analyze the time and space complexity of Stack operations and Stack-based algorithms.
