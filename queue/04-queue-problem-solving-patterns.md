@@ -2,7 +2,7 @@
 
 Queue problems become easier when you identify the order in which items need to be processed and what information must remain available.
 
-A Queue is especially useful when a problem involves **first-in-first-out processing**, **level-by-level traversal**, or **processing a moving window of elements**.
+A Queue is especially useful when a problem involves **first-in-first-out processing**, or **processing a moving window of elements**.
 
 ## 1. Identify the Right Pattern
 
