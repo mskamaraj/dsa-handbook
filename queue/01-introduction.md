@@ -72,17 +72,7 @@ Insertion and deletion happen at different ends:
 - Enqueue adds an element at the Rear.
 - Dequeue removes an element from the Front.
 
-## 4. Queue vs Stack
-
-| Feature | Queue | Stack |
-|---|---|---|
-| Principle | FIFO | LIFO |
-| Insertion | Rear | Top |
-| Removal | Front | Top |
-| First item removed | Earliest inserted | Latest inserted |
-| Common example | Waiting line | Stack of plates |
-
-## 5. Common Queue Operations
+## 4. Common Queue Operations
 
 | Operation | Description |
 |---|---|
@@ -91,6 +81,16 @@ Insertion and deletion happen at different ends:
 | Peek / Front | View the Front element without removing it |
 | isEmpty | Check whether the Queue contains elements |
 | Size | Return the number of elements |
+
+## 5. Queue vs Stack
+
+| Feature | Queue | Stack |
+|---|---|---|
+| Principle | FIFO | LIFO |
+| Insertion | Rear | Top |
+| Removal | Front | Top |
+| First item removed | Earliest inserted | Latest inserted |
+| Common example | Waiting line | Stack of plates |
 
 We will understand how these operations work and how their complexity depends on the Queue implementation in the next chapter.
 
