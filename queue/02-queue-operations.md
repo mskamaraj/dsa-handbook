@@ -144,7 +144,172 @@ For a Queue implementation that maintains Front and Rear references or indices:
 
 A simple array implementation that shifts all remaining elements after Dequeue can take O(N) for that operation. A circular array avoids this shifting.
 
-## 9. Hands-on Thinking
+
+## 9. Java Implementation Examples
+
+The following examples implement the same Queue operations using two different data structures:
+
+- **Array-based Queue:** Uses a fixed-size circular array. The `front` and `rear` indices wrap around when they reach the end of the array.
+- **Linked List-based Queue:** Uses nodes and maintains both `front` and `rear` references. It can grow until memory is exhausted.
+
+Both implementations support Enqueue, Dequeue, Peek, isEmpty and Size.
+
+### 9.1 Array-based Queue (Circular Array)
+
+```java
+class ArrayQueue {
+    private final int[] items;
+    private int front;
+    private int rear;
+    private int size;
+
+    public ArrayQueue(int capacity) {
+        items = new int[capacity];
+        front = 0;
+        rear = -1;
+        size = 0;
+    }
+
+    public void enqueue(int value) {
+        if (size == items.length) {
+            throw new IllegalStateException("Queue is full");
+        }
+        rear = (rear + 1) % items.length;
+        items[rear] = value;
+        size++;
+    }
+
+    public int dequeue() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Queue is empty");
+        }
+        int value = items[front];
+        front = (front + 1) % items.length;
+        size--;
+        return value;
+    }
+
+    public int peek() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Queue is empty");
+        }
+        return items[front];
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public int size() {
+        return size;
+    }
+}
+```
+
+**How it works:**
+
+- `front` points to the element that will be removed next.
+- `rear` points to the most recently inserted element.
+- Enqueue moves `rear` forward and inserts the value.
+- Dequeue reads the value at `front` and moves `front` forward.
+- The modulo operator (`%`) makes the indices wrap around to the beginning of the array.
+- `size` distinguishes an empty Queue from a full Queue.
+
+### 9.2 Linked List-based Queue
+
+```java
+class LinkedListQueue {
+    private static class Node {
+        int data;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    private Node front;
+    private Node rear;
+    private int size;
+
+    public void enqueue(int value) {
+        Node newNode = new Node(value);
+
+        if (rear == null) {
+            front = rear = newNode;
+        } else {
+            rear.next = newNode;
+            rear = newNode;
+        }
+        size++;
+    }
+
+    public int dequeue() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Queue is empty");
+        }
+        int value = front.data;
+        front = front.next;
+
+        if (front == null) {
+            rear = null;
+        }
+        size--;
+        return value;
+    }
+
+    public int peek() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Queue is empty");
+        }
+        return front.data;
+    }
+
+    public boolean isEmpty() {
+        return front == null;
+    }
+
+    public int size() {
+        return size;
+    }
+}
+```
+
+**How it works:**
+
+- `front` points to the first node; `rear` points to the last node.
+- Enqueue adds a node after `rear` and updates the `rear` reference.
+- Dequeue removes the node at `front` and advances `front`.
+- When the last node is removed, both `front` and `rear` become `null`.
+
+### 9.3 Compare the Implementations
+
+| Operation | Circular Array | Linked List |
+|---|---:|---:|
+| Enqueue | O(1) | O(1) |
+| Dequeue | O(1) | O(1) |
+| Peek | O(1) | O(1) |
+| isEmpty | O(1) | O(1) |
+| Size | O(1) | O(1) |
+| Capacity | Fixed | Grows dynamically |
+
+**Key takeaway:** Both implementations provide O(1) time for core Queue operations. A circular array has a fixed capacity, while a linked list allocates nodes as elements are added.
+
+### 9.4 Try the Operations
+
+For either implementation, trace the following sequence and identify the returned values and final Queue:
+
+```text
+enqueue(10)
+enqueue(20)
+enqueue(30)
+dequeue()
+enqueue(40)
+peek()
+size()
+```
+
+## 10. Hands-on Thinking
 
 For the following sequence, identify the returned values and the final Queue:
 
