@@ -73,28 +73,6 @@ Incoming Requests
 
 **Key idea:** A Queue separates the arrival of work from the processing of work.
 
-## 4. Breadth-First Search (BFS)
-
-Breadth-First Search is a graph traversal technique that explores nodes level by level.
-
-A Queue helps process the nodes in the order they are discovered.
-
-Consider this tree:
-
-```text
-          A
-        /   \
-       B     C
-      / \   / \
-     D   E F   G
-```
-
-BFS visits the nodes in this order:
-
-```text
-A → B → C → D → E → F → G
-```
-
 ### How the Queue Helps
 
 1. Add the starting node `A` to the Queue.
@@ -109,16 +87,13 @@ A → B → C → D → E → F → G
 1. Why is a Queue suitable for processing print jobs?
 2. In a request-processing system, what is the role of the producer and consumer?
 3. If tasks arrive as A, B and C, which task is processed first in a FIFO Queue?
-4. Why does BFS use a Queue instead of a Stack?
-5. For the tree shown above, what is the Queue after visiting node A and adding its children?
-6. What could happen if requests arrive faster than a consumer can process them?
+4. What could happen if requests arrive faster than a consumer can process them?
 
 ## Completion Checklist
 
 - [ ] Explain how a Queue supports task scheduling.
 - [ ] Understand how print jobs can be processed in FIFO order.
 - [ ] Explain producer and consumer roles in request processing.
-- [ ] Understand how a Queue supports BFS.
 - [ ] Trace a Queue while performing level-order traversal.
 
 **Learning Outcome:** Identify practical applications of Queues and explain how FIFO processing supports scheduling, buffering and breadth-first traversal.
