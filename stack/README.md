@@ -44,23 +44,24 @@ Before starting this chapter, you should understand:
 | 01 | [Introduction to Stack](01-introduction.md) | Stack concept, LIFO principle, real-world applications and terminology | [Open](01-introduction.md) |
 | 02 | [Stack Implementation](02-stack-implementation.md) | Implement Stack using arrays and Linked Lists | [Open](02-stack-implementation.md) |
 | 03 | [Stack Operations](03-stack-operations.md) | Push, pop, peek, isEmpty and operation complexity | [Open](03-stack-operations.md) |
-| 04 | [Stack Applications](04-stack-applications.md) | Function calls, undo operations, expression evaluation and matching brackets | [Open](04-stack-applications.md) |
+| 04 | [Stack Applications](04-stack-applications.md) | Function call stack and expression evaluation | [Open](04-stack-applications.md) |
 | 05 | [Stack Problem-Solving Patterns](05-stack-problem-solving-patterns.md) | Recognize and apply common Stack-based approaches | [Open](05-stack-problem-solving-patterns.md) |
 | 06 | [Stack Complexity Analysis](06-stack-complexity-analysis.md) | Analyze time and space complexity of Stack operations and algorithms | [Open](06-stack-complexity-analysis.md) |
 
 ## 💻 Exercises and Practice
 
-Practice problems are organized by difficulty:
+Practice the problems in the following order:
 
-| Difficulty | Learning Focus |
-|---|---|
-| 🟢 Easy | Stack operations, matching brackets and reversing data |
-| 🟡 Medium | Expression evaluation, next greater element and problem-solving patterns |
-| 🔴 Hard | Monotonic Stack, histogram problems and optimized solutions |
+| Difficulty | Learning Focus | Practice Problems |
+|---|---|---|
+| 🟢 Easy | Stack operations, reversing data, matching brackets and basic processing | [Easy Stack Exercises](excercises/stack-easy.md) |
+| 🟡 Medium | Monotonic Stack, Stack design, expression evaluation and sequence processing | [Medium Stack Exercises](excercises/stack-medium.md) |
+| 🔴 Hard | Advanced Monotonic Stack, histogram, matrix and expression problems | [Hard Stack Exercises](excercises/stack-hard.md) |
 
 **Practice Guidelines:**
 
 - Understand the problem before writing code.
+- Identify what each Stack element represents.
 - Draw the Stack and trace each push and pop operation.
 - Track the top element after every operation.
 - Identify when a Stack is more suitable than other data structures.
