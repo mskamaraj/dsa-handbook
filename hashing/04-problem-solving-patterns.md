@@ -236,4 +236,4 @@ For each problem, identify:
 
 **Learning Outcome:** Recognize Hashing patterns, choose the appropriate data structure, and apply HashSet and HashMap to solve common coding interview problems.
 
-**Next Chapter:** Hashing Complexity Analysis – Understand the time and space complexity of Hash-based operations and problem-solving patterns.
+**Next Chapter:** Hashing Complexity Analysis – Understand the time and space complexity of Hash-based operations.
