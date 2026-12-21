@@ -132,7 +132,7 @@ Target: 12
 4. How many comparisons are required to find the target?
 5. What is the index of the target?
 
-### 2.3. Practice Exercise 2
+### 6.3. Practice Exercise 2
 
 Consider the following sorted array:
 
@@ -151,7 +151,7 @@ Target: 18
 
 ---
 
-## 3. Quick Revision
+## 7. Quick Revision
 
 | Concept | Remember |
 |---|---|
