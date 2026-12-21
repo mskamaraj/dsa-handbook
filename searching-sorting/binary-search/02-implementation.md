@@ -1,4 +1,4 @@
-# Chapter – Binary Search Implementation
+# 02 Binary Search Implementation
 
 ## 1. Implementing Binary Search
 
