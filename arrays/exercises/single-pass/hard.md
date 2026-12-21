@@ -6,7 +6,7 @@ These problems require tracking multiple states or maintaining an optimal value 
 
 **Problem:**
 
-Given an array where `arr[i]` represents the stock price on day `i`, find the maximum profit you can achieve using at most two transactions. A transaction consists of buying one share and selling it later. You must sell before buying again.
+Given an array where `prices[i]` represents the stock price on day `i`, find the maximum profit you can achieve using at most two transactions. A transaction consists of buying one share and selling it later. You must sell before buying again.
 
 **Input:**
 `prices = [3, 3, 5, 0, 0, 3, 1, 4]`
@@ -68,9 +68,9 @@ Given an array where `prices[i]` represents the stock price on day `i`, and an i
 `prices = [2, 4, 1, 7, 5, 3, 6], k = 2`
 
 **Output:**
-`9`
+`8`
 
-**Explanation:** Buy at 2 and sell at 7 for a profit of 5. Then buy at 3 and sell at 7? The second transaction must use a later day; instead, buy at 3 and sell at 6 for a profit of 3, giving 8. The optimal choice is buy at 2, sell at 7, then no second transaction, for 5; or buy at 1, sell at 7, for 6. The correct maximum is 8 by buying at 2 and selling at 4, then buying at 3 and selling at 6.
+**Explanation:** Buy at 2 and sell at 4 for a profit of 2. Then buy at 3 and sell at 6 for a profit of 3? The maximum is actually 8: buy at 2 and sell at 4 (profit 2), then buy at 1 and sell at 7 (profit 6). Total profit = 8.
 
 **Constraints:**
 - `1 <= prices.length <= 10^5`
