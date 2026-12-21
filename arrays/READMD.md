@@ -11,6 +11,7 @@ Learn how data is stored, accessed, traversed, and manipulated using Array data 
 - [Learning Objectives](#-learning-objectives)
 - [Prerequisites](#-prerequisites)
 - [Chapter Roadmap](#-chapter-roadmap)
+- [Problem-Solving Patterns](#-problem-solving-patterns)
 - [Exercises and Practice](#-exercises-and-practice)
 - [Interview Focus](#-interview-focus)
 - [Completion Checklist](#-completion-checklist)
@@ -24,7 +25,7 @@ By the end of this chapter, you should be able to:
 - Perform insertion, deletion, searching and traversal operations.
 - Understand array indexing and memory access.
 - Recognize common array problem-solving patterns.
-- Apply Two Pointer, Sliding Window and Prefix Sum techniques.
+- Apply Single Pass, Two Pointer, Sliding Window, Prefix Sum, Kadane's Algorithm and Sorting-Based techniques.
 - Solve array-based coding problems efficiently.
 - Analyze time and space complexity.
 
@@ -43,31 +44,36 @@ Before starting this chapter, you should understand:
 |---:|---|---|---|
 | 01 | [Introduction to Arrays](01-introduction.md) | Array fundamentals, memory representation, indexing and characteristics | [Open](01-introduction.md) |
 | 02 | [Array Operations](02-array-operations.md) | Traversal, insertion, deletion, searching and updating | [Open](02-array-operations.md) |
-| 03 | [Array Implementation](03-array-implementation.md) | Array declaration, initialization and manipulation | [Open](03-array-implementation.md) |
-| 04 | [Array Problem-Solving Patterns](04-array-problem-solving-patterns.md) | Understand common patterns and identify when to apply them | [Open](04-array-problem-solving-patterns.md) |
-| 05 | [Array Complexity Analysis](05-array-complexity-analysis.md) | Analyze time and space complexity of array operations and algorithms | [Open](05-array-complexity-analysis.md) |
+| 03 | [Array Implementation](03-arrays-implementation.md) | Array declaration, initialization and manipulation | [Open](03-arrays-implementation.md) |
+| 04 | [Array Problem-Solving Patterns](04-problem-solving-patterns.md) | Understand common patterns and identify when to apply them | [Open](04-problem-solving-patterns.md) |
 
-### Problem-Solving Patterns
+## 🧩 Problem-Solving Patterns
 
-Explore individual patterns through dedicated learning materials:
+Explore each pattern through its dedicated guide:
 
 | Pattern | What You Will Learn | Learning Material |
 |---|---|---|
-| Two Pointer | Opposite direction, same direction and fast/slow pointers | [Explore](patterns/two-pointer.md) |
-| Sliding Window | Fixed-size and variable-size windows | [Explore](patterns/sliding-window.md) |
-| Prefix Sum | Prefix sums, range queries and subarray sums | [Explore](patterns/prefix-sum.md) |
-| Single Pass | Solve problems using one traversal | [Explore](patterns/single-pass.md) |
-| Kadane's Algorithm | Find the maximum sum contiguous subarray | [Explore](patterns/kadanes-algorithm.md) |
+| Single Pass | Solve problems using one traversal | [Explore](patterns/01-single-pass.md) |
+| Two Pointer | Compare or process elements using two indexes | [Explore](patterns/02-two-pointer.md) |
+| Fixed-Size Sliding Window | Process contiguous windows of a fixed length | [Explore](patterns/03-sliding-window-fixed-size.md) |
+| Variable-Size Sliding Window | Expand and shrink a window based on a condition | [Explore](patterns/04-sliding-window-variable-size.md) |
+| Prefix Sum | Use cumulative sums for range and subarray problems | [Explore](patterns/05-prefix-sum.md) |
+| Kadane's Algorithm | Find maximum-sum contiguous subarrays | [Explore](patterns/06-kadanes-algorithm.md) |
+| Sorting-Based Techniques | Use sorted order to simplify comparisons and selection | [Explore](patterns/07-sorting-based-solution.md) |
 
 ## 💻 Exercises and Practice
 
-Practice problems are organized by difficulty:
+There are **105 practice problems** across the seven patterns. Each pattern contains 5 Easy, 5 Medium and 5 Hard problems.
 
-| Difficulty | Learning Focus |
-|---|---|
-| 🟢 Easy | Traversal, searching and basic array operations |
-| 🟡 Medium | Two Pointers, Sliding Window and Prefix Sum |
-| 🔴 Hard | Advanced array patterns and optimized solutions |
+| Pattern | 🟢 Easy | 🟡 Medium | 🔴 Hard |
+|---|---|---|---|
+| Single Pass | [5 problems](exercises/single-pass/easy.md) | [5 problems](exercises/single-pass/medium.md) | [5 problems](exercises/single-pass/hard.md) |
+| Two Pointer | [5 problems](exercises/two-pointer/easy.md) | [5 problems](exercises/two-pointer/medium.md) | [5 problems](exercises/two-pointer/hard.md) |
+| Fixed-Size Sliding Window | [5 problems](exercises/fixed-size-sliding-window/easy.md) | [5 problems](exercises/fixed-size-sliding-window/medium.md) | [5 problems](exercises/fixed-size-sliding-window/hard.md) |
+| Variable-Size Sliding Window | [5 problems](exercises/variable-size-sliding-window/easy.md) | [5 problems](exercises/variable-size-sliding-window/medium.md) | [5 problems](exercises/variable-size-sliding-window/hard.md) |
+| Prefix Sum | [5 problems](exercises/prefix-sum/easy.md) | [5 problems](exercises/prefix-sum/medium.md) | [5 problems](exercises/prefix-sum/hard.md) |
+| Kadane's Algorithm | [5 problems](exercises/kadanes-algorithm/easy.md) | [5 problems](exercises/kadanes-algorithm/medium.md) | [5 problems](exercises/kadanes-algorithm/hard.md) |
+| Sorting-Based Techniques | [5 problems](exercises/sorting-based/easy.md) | [5 problems](exercises/sorting-based/medium.md) | [5 problems](exercises/sorting-based/hard.md) |
 
 **Practice Guidelines:**
 
@@ -104,12 +110,9 @@ Special attention will be given to:
 - [ ] Understand indexing and array characteristics.
 - [ ] Perform traversal, insertion, deletion and searching.
 - [ ] Implement array operations.
-- [ ] Understand common array problem-solving patterns.
-- [ ] Apply Two Pointer techniques.
-- [ ] Apply Fixed and Variable Sliding Window patterns.
-- [ ] Solve problems using Prefix Sum.
-- [ ] Understand Single Pass and Kadane's Algorithm.
-- [ ] Solve Easy, Medium and Hard exercises.
+- [ ] Understand all seven array problem-solving patterns.
+- [ ] Complete the Easy, Medium and Hard exercises for each pattern.
+- [ ] Compare brute-force and optimized solutions.
 - [ ] Analyze time and space complexity.
 
 ---
