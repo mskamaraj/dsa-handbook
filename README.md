@@ -33,17 +33,20 @@ Concepts and problem-solving approaches will be explained independently of progr
 
 ## Course Roadmap
 
-| No. | Topic | Focus |
-|---:|---|---|
-| 1 | DSA Fundamentals | Problem-solving basics and Big O notation |
-| 2 | Arrays and Strings | Traversal, searching and manipulation |
-| 3 | [Linked Lists](linked-list/README.md) | Singly, doubly and circular linked lists |
-| 4 | Stack and Queue | LIFO, FIFO and their applications |
-| 5 | [Trees](trees/README.md) | Binary Trees, BST and tree traversals |
-| 6 | Graphs | Graph representation and traversal |
-| 7 | Searching and Sorting | Common searching and sorting algorithms |
-| 8 | Hashing | HashMap, HashSet and related problems |
-| 9 | Problem-Solving Patterns | Two Pointers, Sliding Window, BFS, DFS and more |
+Follow the topics in sequence to build a strong foundation before moving to advanced problem-solving techniques.
+
+| No. | Topic | Focus | Course Material |
+|---:|---|---|---|
+| 1 | DSA Fundamentals | Problem-solving basics, algorithm analysis and Big O notation | Coming Soon |
+| 2 | [Arrays](arrays/READMD.md) | Array fundamentals, operations and problem-solving patterns | [Explore](arrays/READMD.md) |
+| 3 | [Strings](strings/README.md) | String operations, manipulation and common techniques | [Explore](strings/README.md) |
+| 4 | [Stack](stack/README.md) | LIFO principles, operations and applications | [Explore](stack/README.md) |
+| 5 | [Queue](queue/README.md) | FIFO principles, operations and applications | [Explore](queue/README.md) |
+| 6 | [Linked List](linked-list/README.md) | Singly, doubly and circular linked lists | [Explore](linked-list/README.md) |
+| 7 | [Hashing](hashing/README.md) | Hash functions, HashMap, HashSet and applications | [Explore](hashing/README.md) |
+| 8 | [Trees](trees/README.md) | Tree terminology, binary trees, BST and traversals | [Explore](trees/README.md) |
+| 9 | Searching and Sorting | Searching algorithms and sorting techniques | Coming Soon |
+| 10 | Problem-Solving Patterns | Reusable techniques such as Two Pointer, Sliding Window, Prefix Sum, BFS and DFS | Coming Soon |
 
 ## Learning Approach
 
