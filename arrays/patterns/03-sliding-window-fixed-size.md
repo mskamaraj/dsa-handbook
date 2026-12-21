@@ -318,11 +318,6 @@ private boolean isVowel(char ch) {
 
 ## 5. Additional Problems to Practice
 
-1. **Maximum Sum of Distinct Subarrays With Length K**
-2. **Find All Anagrams in a String**
-3. **Permutation in String**
-4. **Maximum Number of Vowels in a Substring of Given Length**
-5. **Grumpy Bookstore Owner**
 
 ---
 
