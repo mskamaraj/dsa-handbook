@@ -1,4 +1,4 @@
-# Chapter 1 – Big O Notation
+# Big O Notation
 
 ## 1. Introduction to Big O Notation
 
