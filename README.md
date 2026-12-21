@@ -37,7 +37,7 @@ Follow the topics in sequence to build a strong foundation before moving to adva
 
 | No. | Topic | Focus | Course Material |
 |---:|---|---|---|
-| 1 | DSA Fundamentals | Problem-solving basics, algorithm analysis and Big O notation | Coming Soon |
+| 1 | DSA Fundamentals | Problem-solving basics, algorithm analysis and Big O notation | [Big O Notation](fundamentals/01-big-o-notation.md) |
 | 2 | [Arrays](arrays/READMD.md) | Array fundamentals, operations and problem-solving patterns | [Explore](arrays/READMD.md) |
 | 3 | [Strings](strings/README.md) | String operations, manipulation and common techniques | [Explore](strings/README.md) |
 | 4 | [Stack](stack/README.md) | LIFO principles, operations and applications | [Explore](stack/README.md) |
