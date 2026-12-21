@@ -28,7 +28,21 @@ Each guide explains the core idea, walks through an example in Java, analyzes co
 6. [Kadane's Algorithm](patterns/06-kadanes-algorithm.md)
 7. [Sorting-Based Techniques](patterns/07-sorting-based-solution.md)
 
-## 3. Practice Approach
+## 3. Practice Problems
+
+Each pattern has 15 dedicated practice problems: 5 Easy, 5 Medium and 5 Hard. Try solving the problems independently before checking discussions or solutions.
+
+| Pattern | 🟢 Easy | 🟡 Medium | 🔴 Hard |
+|---|---|---|---|
+| Single Pass | [Practice](exercises/single-pass/easy.md) | [Practice](exercises/single-pass/medium.md) | [Practice](exercises/single-pass/hard.md) |
+| Two Pointer | [Practice](exercises/two-pointer/easy.md) | [Practice](exercises/two-pointer/medium.md) | [Practice](exercises/two-pointer/hard.md) |
+| Fixed-Size Sliding Window | [Practice](exercises/fixed-size-sliding-window/easy.md) | [Practice](exercises/fixed-size-sliding-window/medium.md) | [Practice](exercises/fixed-size-sliding-window/hard.md) |
+| Variable-Size Sliding Window | [Practice](exercises/variable-size-sliding-window/easy.md) | [Practice](exercises/variable-size-sliding-window/medium.md) | [Practice](exercises/variable-size-sliding-window/hard.md) |
+| Prefix Sum | [Practice](exercises/prefix-sum/easy.md) | [Practice](exercises/prefix-sum/medium.md) | [Practice](exercises/prefix-sum/hard.md) |
+| Kadane's Algorithm | [Practice](exercises/kadanes-algorithm/easy.md) | [Practice](exercises/kadanes-algorithm/medium.md) | [Practice](exercises/kadanes-algorithm/hard.md) |
+| Sorting-Based Techniques | [Practice](exercises/sorting-based/easy.md) | [Practice](exercises/sorting-based/medium.md) | [Practice](exercises/sorting-based/hard.md) |
+
+## 4. Practice Approach
 
 For each pattern:
 
