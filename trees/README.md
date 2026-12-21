@@ -51,7 +51,7 @@ Before starting this chapter, you should understand:
 | 07 | [DFS Traversal – Recursion](07-dfs-traversal-recursion.md) | Recursive preorder, inorder and postorder traversal | [Open](07-dfs-traversal-recursion.md) |
 | 08 | [BFS Traversal – Recursion](08-bfs-traversal-recursion.md) | Recursive BFS and level-order traversal | [Open](08-bfs-traversal-recursion.md) |
 | 09 | [Tree Problem-Solving Patterns](09-tree-problem-solving-patterns.md) | Recognize and apply common patterns to solve Tree problems | [Open](09-tree-problem-solving-patterns.md) |
-| 10 | [Tree Complexity Analysis](10-tree-complexity-analysis.md) | Analyze time and space complexity of Tree operations, traversals and recursive algorithms | [Open](10-tree-complexity-analysis.md) |
+| 10 | [Tree Complexity Analysis](10-complexity-analysis.md) | Analyze time and space complexity of Tree operations, traversals and recursive algorithms | [Open](10-complexity-analysis.md) |
 
 ## 💻 Exercises and Practice
 

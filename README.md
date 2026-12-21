@@ -37,15 +37,15 @@ Follow the topics in sequence to build a strong foundation before moving to adva
 
 | No. | Topic | Focus | Course Material |
 |---:|---|---|---|
-| 1 | DSA Fundamentals | Problem-solving basics, algorithm analysis and Big O notation | [Big O Notation](fundamentals/01-big-o-notation.md) |
-| 2 | [Arrays](arrays/READMD.md) | Array fundamentals, operations and problem-solving patterns | [Explore](arrays/READMD.md) |
-| 3 | [Strings](strings/README.md) | String operations, manipulation and common techniques | [Explore](strings/README.md) |
-| 4 | [Stack](stack/README.md) | LIFO principles, operations and applications | [Explore](stack/README.md) |
-| 5 | [Queue](queue/README.md) | FIFO principles, operations and applications | [Explore](queue/README.md) |
-| 6 | [Linked List](linked-list/README.md) | Singly, doubly and circular linked lists | [Explore](linked-list/README.md) |
-| 7 | [Hashing](hashing/README.md) | Hash functions, HashMap, HashSet and applications | [Explore](hashing/README.md) |
+| 1 | DSA Fundamentals | Problem-solving basics, algorithm analysis and Big O notation | [Big O Notation](01-fundamentals/01-big-o-notation.md) |
+| 2 | [Arrays](02-arrays/READMD.md) | Array fundamentals, operations and problem-solving patterns | [Explore](02-arrays/READMD.md) |
+| 3 | [Strings](03-strings/README.md) | String operations, manipulation and common techniques | [Explore](03-strings/README.md) |
+| 4 | [Stack](04-stack/README.md) | LIFO principles, operations and applications | [Explore](04-stack/README.md) |
+| 5 | [Queue](05-queue/README.md) | FIFO principles, operations and applications | [Explore](05-queue/README.md) |
+| 6 | [Linked List](06-linked-list/README.md) | Singly, doubly and circular linked lists | [Explore](06-linked-list/README.md) |
+| 7 | [Hashing](07-hashing/README.md) | Hash functions, HashMap, HashSet and applications | [Explore](07-hashing/README.md) |
 | 8 | [Trees](trees/README.md) | Tree terminology, binary trees, BST and traversals | [Explore](trees/README.md) |
-| 9 | [Searching and Sorting](searching-sorting/README.md) | Searching algorithms and sorting techniques | [Explore](searching-sorting/README.md) |
+| 9 | [Searching and Sorting](09-searching-sorting/README.md) | Searching algorithms and sorting techniques | [Explore](09-searching-sorting/README.md) |
 | 10 | Problem-Solving Patterns | Reusable techniques such as Two Pointer, Sliding Window, Prefix Sum, BFS and DFS | Coming Soon |
 
 ## Learning Approach
