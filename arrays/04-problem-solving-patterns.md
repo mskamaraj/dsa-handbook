@@ -6,12 +6,13 @@ Array problems become easier when you recognize the type of operation or optimiz
 
 | Look for these clues in the problem | Pattern | Typical Problems |
 |---|---|---|
-| You can solve the problem by processing each element once while maintaining a running result. | [Single Pass](patterns/single-pass.md) | Best Time to Buy and Sell Stock, Find Maximum and Minimum |
-| You need to compare elements from opposite ends or maintain two positions. | [Two Pointer](patterns/two-pointer.md) | Two Sum (Sorted Array), Remove Duplicates, Container With Most Water |
-| You need to process contiguous elements or find a subarray satisfying a condition. | [Sliding Window](patterns/sliding-window.md) | Maximum Sum Subarray, Longest Substring, Minimum Window |
-| You need cumulative sums to answer range queries or solve subarray sum problems. | [Prefix Sum](patterns/prefix-sum.md) | Range Sum Query, Subarray Sum Equals K |
-| You need to find the maximum sum of a contiguous subarray. | [Kadane's Algorithm](patterns/kadanes-algorithm.md) | Maximum Subarray |
-| You need to arrange elements or use their sorted order to simplify comparisons. | [Sorting-Based Techniques](patterns/sorting-based-techniques.md) | 3Sum, Merge Intervals, Find Duplicates |
+| You can solve the problem by processing each element once while maintaining a running result. | [Single Pass](patterns/01-single-pass.md) | Best Time to Buy and Sell Stock, Find Maximum and Minimum |
+| You need to compare elements from opposite ends or maintain two positions. | [Two Pointer](patterns/02-two-pointer.md) | Two Sum (Sorted Array), Remove Duplicates, Container With Most Water |
+| You need to process a contiguous section with a predefined window length. | [Fixed-Size Sliding Window](patterns/03-sliding-window-fixed-size.md) | Maximum Sum Subarray of Size K, Maximum Number of Vowels |
+| The window needs to expand or shrink based on a condition. | [Variable-Size Sliding Window](patterns/04-sliding-window-variable-size.md) | Longest Substring Without Repeating Characters, Minimum Size Subarray Sum |
+| You need cumulative sums to answer range queries or solve subarray problems. | [Prefix Sum](patterns/05-prefix-sum.md) | Running Sum, Range Sum Query, Equilibrium Index |
+| You need to find the maximum sum of a contiguous subarray. | [Kadane's Algorithm](patterns/06-kadanes-algorithm.md) | Maximum Subarray |
+| You need to arrange elements or use their sorted order to simplify comparisons. | [Sorting-Based Techniques](patterns/07-sorting-based-solution.md) | 3Sum, Merge Intervals, Find Duplicates |
 
 These clues suggest a starting approach; they are not strict rules. A problem may fit more than one pattern. Check the input, expected output and constraints before choosing.
 
@@ -19,12 +20,13 @@ These clues suggest a starting approach; they are not strict rules. A problem ma
 
 Each guide explains the core idea, walks through an example in Java, analyzes complexity and provides exercises to practise.
 
-1. [Single Pass](patterns/single-pass.md)
-2. [Two Pointer](patterns/two-pointer.md)
-3. [Sliding Window](patterns/sliding-window.md)
-4. [Prefix Sum](patterns/prefix-sum.md)
-5. [Kadane's Algorithm](patterns/kadanes-algorithm.md)
-6. [Sorting-Based Techniques](patterns/sorting-based-techniques.md)
+1. [Single Pass](patterns/01-single-pass.md)
+2. [Two Pointer](patterns/02-two-pointer.md)
+3. [Fixed-Size Sliding Window](patterns/03-sliding-window-fixed-size.md)
+4. [Variable-Size Sliding Window](patterns/04-sliding-window-variable-size.md)
+5. [Prefix Sum](patterns/05-prefix-sum.md)
+6. [Kadane's Algorithm](patterns/06-kadanes-algorithm.md)
+7. [Sorting-Based Techniques](patterns/07-sorting-based-solution.md)
 
 ## 3. Practice Approach
 
