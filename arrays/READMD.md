@@ -63,17 +63,17 @@ Explore each pattern through its dedicated guide:
 
 ## 💻 Exercises and Practice
 
-There are **105 practice problems** across the seven patterns. Each pattern contains 5 Easy, 5 Medium and 5 Hard problems.
+Practice problems are organized by pattern and difficulty. Use the links below to access each set of exercises.
 
 | Pattern | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 |---|---|---|---|
-| Single Pass | [5 problems](exercises/single-pass/easy.md) | [5 problems](exercises/single-pass/medium.md) | [5 problems](exercises/single-pass/hard.md) |
-| Two Pointer | [5 problems](exercises/two-pointer/easy.md) | [5 problems](exercises/two-pointer/medium.md) | [5 problems](exercises/two-pointer/hard.md) |
-| Fixed-Size Sliding Window | [5 problems](exercises/fixed-size-sliding-window/easy.md) | [5 problems](exercises/fixed-size-sliding-window/medium.md) | [5 problems](exercises/fixed-size-sliding-window/hard.md) |
-| Variable-Size Sliding Window | [5 problems](exercises/variable-size-sliding-window/easy.md) | [5 problems](exercises/variable-size-sliding-window/medium.md) | [5 problems](exercises/variable-size-sliding-window/hard.md) |
-| Prefix Sum | [5 problems](exercises/prefix-sum/easy.md) | [5 problems](exercises/prefix-sum/medium.md) | [5 problems](exercises/prefix-sum/hard.md) |
-| Kadane's Algorithm | [5 problems](exercises/kadanes-algorithm/easy.md) | [5 problems](exercises/kadanes-algorithm/medium.md) | [5 problems](exercises/kadanes-algorithm/hard.md) |
-| Sorting-Based Techniques | [5 problems](exercises/sorting-based/easy.md) | [5 problems](exercises/sorting-based/medium.md) | [5 problems](exercises/sorting-based/hard.md) |
+| Single Pass | [Practice](exercises/single-pass/easy.md) | [Practice](exercises/single-pass/medium.md) | [Practice](exercises/single-pass/hard.md) |
+| Two Pointer | [Practice](exercises/two-pointer/easy.md) | [Practice](exercises/two-pointer/medium.md) | [Practice](exercises/two-pointer/hard.md) |
+| Fixed-Size Sliding Window | [Practice](exercises/fixed-size-sliding-window/easy.md) | [Practice](exercises/fixed-size-sliding-window/medium.md) | [Practice](exercises/fixed-size-sliding-window/hard.md) |
+| Variable-Size Sliding Window | [Practice](exercises/variable-size-sliding-window/easy.md) | [Practice](exercises/variable-size-sliding-window/medium.md) | [Practice](exercises/variable-size-sliding-window/hard.md) |
+| Prefix Sum | [Practice](exercises/prefix-sum/easy.md) | [Practice](exercises/prefix-sum/medium.md) | [Practice](exercises/prefix-sum/hard.md) |
+| Kadane's Algorithm | [Practice](exercises/kadanes-algorithm/easy.md) | [Practice](exercises/kadanes-algorithm/medium.md) | [Practice](exercises/kadanes-algorithm/hard.md) |
+| Sorting-Based Techniques | [Practice](exercises/sorting-based/easy.md) | [Practice](exercises/sorting-based/medium.md) | [Practice](exercises/sorting-based/hard.md) |
 
 **Practice Guidelines:**
 
