@@ -30,7 +30,7 @@ Each guide explains the core idea, walks through an example in Java, analyzes co
 
 ## 3. Practice Problems
 
-Each pattern has 15 dedicated practice problems: 5 Easy, 5 Medium and 5 Hard. Try solving the problems independently before checking discussions or solutions.
+Practice problems are organized by pattern and difficulty. Try solving them independently before checking discussions or solutions.
 
 | Pattern | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 |---|---|---|---|
