@@ -1,8 +1,6 @@
-# Chapter – Binary Search
+# Binary Search
 
 ## 1. Introduction to Binary Search
-
-### What is Binary Search?
 
 Binary Search is an efficient searching algorithm used to find an element in a **sorted collection**.
 
@@ -22,7 +20,7 @@ Array:  [1, 3, 5, 7, 9, 11, 13]
 
 The middle element is `7`, so the target is found.
 
-### Why do we need Binary Search?
+## 2. Why do we need Binary Search?
 
 When searching an element in a collection, Linear Search checks elements one by one. Its time complexity is **O(N)**.
 
@@ -41,7 +39,7 @@ Binary Search is useful because it:
 - Helps identify boundaries such as floor, ceiling and insertion position.
 - Can find an optimal answer when the search condition is monotonic.
 
-### Real-World Applications
+## 3. Real-World Applications
 
 Binary Search and its underlying principle are useful in several real-world scenarios:
 
@@ -52,7 +50,7 @@ Binary Search and its underlying principle are useful in several real-world scen
 - **Capacity planning:** Find the minimum capacity required when a feasibility check changes monotonically.
 - **Scheduling:** Find the minimum time or resource value that satisfies a given condition.
 
-### Data Structures Where Binary Search Can Be Used
+## 4. Data Structures Where Binary Search Can Be Used
 
 Binary Search works best when the search space is ordered and its middle element can be accessed efficiently.
 
@@ -70,7 +68,7 @@ Binary Search works best when the search space is ordered and its middle element
 - A sorted array is the most common structure used to demonstrate Binary Search.
 - Binary Search can also be applied to an ordered range of possible answers when a condition is monotonic.
 
-### When can we use Binary Search?
+## 5. When can we use Binary Search?
 
 Before applying Binary Search, check:
 
@@ -82,9 +80,9 @@ If these conditions hold, Binary Search may be a suitable approach.
 
 ---
 
-## 2. Examples and Practice
+## 6. Examples and Practice
 
-### 2.1. Understand the Search Process
+### 6.1. Understand the Search Process
 
 Consider the following sorted array. Find the target value `9`.
 
@@ -117,7 +115,7 @@ Array:  [1, 3, 5, 7, 9, 11, 13]
 - Middle element = `9`
 - Target found.
 
-### 2.2. Practice Exercise 1
+### 6.2. Practice Exercise 1
 
 Consider the following sorted array:
 
