@@ -45,7 +45,7 @@ Follow the topics in sequence to build a strong foundation before moving to adva
 | 6 | [Linked List](linked-list/README.md) | Singly, doubly and circular linked lists | [Explore](linked-list/README.md) |
 | 7 | [Hashing](hashing/README.md) | Hash functions, HashMap, HashSet and applications | [Explore](hashing/README.md) |
 | 8 | [Trees](trees/README.md) | Tree terminology, binary trees, BST and traversals | [Explore](trees/README.md) |
-| 9 | Searching and Sorting | Searching algorithms and sorting techniques | Coming Soon |
+| 9 | [Searching and Sorting](searching-sorting/README.md) | Searching algorithms and sorting techniques | [Explore](searching-sorting/README.md) |
 | 10 | Problem-Solving Patterns | Reusable techniques such as Two Pointer, Sliding Window, Prefix Sum, BFS and DFS | Coming Soon |
 
 ## Learning Approach
