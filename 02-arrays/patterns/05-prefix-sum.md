@@ -1,35 +1,79 @@
 # Pattern 5: Prefix Sum
 
-## 1. Pattern
+## 1. What Is Prefix Sum?
 
-Prefix Sum is a technique used to calculate cumulative sums and answer range-sum queries efficiently.
+A **prefix sum** is the cumulative sum of an array from the beginning up to each position.
 
-Instead of repeatedly traversing an array to calculate the sum of a subarray, we maintain an array containing cumulative sums.
+In simple words, we create a second array where every element stores the sum of all elements before it, including the current element.
 
-**How does it work?**
+For example, consider this original array:
 
-1. Create a prefix sum array.
-2. Calculate the cumulative sum while traversing the original array.
-3. Use the prefix sum array to calculate the sum of any range.
-4. Avoid repeatedly traversing the original array.
+`arr = [2, 4, 1, 3, 5]`
 
-**Formula:**
+We calculate the running total from left to right:
+
+| Index | Original Value | Calculation | Prefix Sum |
+|---:|---:|---|---:|
+| 0 | 2 | 2 | 2 |
+| 1 | 4 | 2 + 4 | 6 |
+| 2 | 1 | 2 + 4 + 1 | 7 |
+| 3 | 3 | 2 + 4 + 1 + 3 | 10 |
+| 4 | 5 | 2 + 4 + 1 + 3 + 5 | 15 |
+
+So, we get:
+
+- **Original Array:** `[2, 4, 1, 3, 5]`
+- **Prefix Sum Array:** `[2, 6, 7, 10, 15]`
+
+Each position in the prefix sum array tells us the sum from index `0` up to that position.
+
+For example:
+- `prefix[2] = 7` means the sum of `arr[0] + arr[1] + arr[2]` is `7`.
+- `prefix[4] = 15` means the sum of the entire array is `15`.
+
+The formula to build the prefix sum array is:
 
 `prefix[i] = prefix[i - 1] + arr[i]`
 
-To calculate the sum between indices `L` and `R`:
+For the first element:
+
+`prefix[0] = arr[0]`
+
+## 2. What Kind of Problems Does Prefix Sum Solve?
+
+Prefix Sum is useful when a problem asks us to calculate the sum of a range of elements multiple times.
+
+For example, given:
+
+`arr = [2, 4, 1, 3, 5]`
+
+Suppose we need to answer these queries:
+
+- What is the sum from index `1` to index `3`?
+- What is the sum from index `0` to index `2`?
+- What is the sum from index `2` to index `4`?
+
+A simple approach is to traverse the requested part of the original array for every query. This repeats work when there are many queries.
+
+With a prefix sum array, we can calculate each range sum using just one subtraction.
+
+For an inclusive range from index `L` to index `R`:
 
 `sum(L, R) = prefix[R] - prefix[L - 1]`
 
-When `L = 0`:
+Why does this work?
+
+`prefix[R]` contains the sum from index `0` through `R`. Subtracting `prefix[L - 1]` removes the elements before `L`, leaving only the required range.
+
+When `L = 0`, there are no earlier elements to remove:
 
 `sum(0, R) = prefix[R]`
 
-## 2. Solution: Range Sum Query
+**In short:** Prefix Sum helps answer repeated range-sum queries efficiently. It is also useful for problems involving running totals, subarray sums, and finding positions where left and right sums are equal.
+
+## 3. Solution: Range Sum Query
 
 **Problem:** Given an array and multiple queries `[L, R]`, return the sum of elements from index `L` to `R` (inclusive).
-
-Consider this example:
 
 **Input:**
 
@@ -41,23 +85,18 @@ Consider this example:
 
 `[8, 7, 9]`
 
-**How do we calculate the prefix sum?**
+First, build the prefix sum array:
 
-Original Array:
+- Original Array: `[2, 4, 1, 3, 5]`
+- Prefix Sum: `[2, 6, 7, 10, 15]`
 
-`[2, 4, 1, 3, 5]`
-
-Prefix Sum:
-
-`[2, 6, 7, 10, 15]`
-
-For each query:
+Now answer each query:
 
 | Query | Calculation | Result |
 |---|---|---:|
-| [1, 3] | 10 - 2 | 8 |
-| [0, 2] | 7 | 7 |
-| [2, 4] | 15 - 6 | 9 |
+| `[1, 3]` | `prefix[3] - prefix[0] = 10 - 2` | 8 |
+| `[0, 2]` | `prefix[2] = 7` | 7 |
+| `[2, 4]` | `prefix[4] - prefix[1] = 15 - 6` | 9 |
 
 **Java Solution:**
 
@@ -96,17 +135,17 @@ public int[] rangeSumQueries(int[] arr, int[][] queries) {
 **How does the solution work?**
 
 1. Create a prefix sum array.
-2. Calculate cumulative sums for all elements.
+2. Traverse the original array once to calculate cumulative sums.
 3. Iterate through the queries.
-4. If the left index is zero, return the prefix sum at the right index.
-5. Otherwise, subtract the prefix sum before the left index from the prefix sum at the right index.
+4. If the left index is zero, use `prefix[right]`.
+5. Otherwise, subtract `prefix[left - 1]` from `prefix[right]`.
 
 **Complexity Analysis:**
 
-- Time Complexity: `O(N + Q)` — Build the prefix array in O(N) and process Q queries in O(1) each.
+- Time Complexity: `O(N + Q)` — Build the prefix array in `O(N)` and answer each of the `Q` queries in `O(1)`.
 - Space Complexity: `O(N)` — Store the prefix sum array.
 
-## 3. Exercises to Practice
+## 4. Exercises to Practice
 
 1. **Running Sum of an Array:** Given an array, return an array where each element is the sum of all elements from index `0` to that index.
 
@@ -114,7 +153,7 @@ public int[] rangeSumQueries(int[] arr, int[][] queries) {
 
    **Output:** `[2, 6, 7, 10, 15]`
 
-2. **Range Sum Query:** Given an array and multiple queries `[L, R]`, return the sum of elements from index `L` to `R` (inclusive).
+2. **Range Sum Query:** Given an array and multiple queries `[L, R]`, return the sum of elements from index `L` to index `R` (inclusive).
 
    **Input:** `arr = [2, 4, 1, 3, 5]`
 
@@ -128,9 +167,9 @@ public int[] rangeSumQueries(int[] arr, int[][] queries) {
 
    **Output:** `2`
 
-## 4. Solutions to Practice Exercises
+## 5. Solutions to Practice Exercises
 
-### 4.1 Running Sum of an Array
+### 5.1 Running Sum of an Array
 
 **Approach 1: Using a New Array**
 
@@ -169,12 +208,12 @@ public int[] runningSumInPlace(int[] arr) {
 
 | Approach | Time Complexity | Space Complexity |
 |---|---|---|
-| New Array | O(N) | O(N) |
-| In-Place | O(N) | O(1) |
+| New Array | `O(N)` | `O(N)` |
+| In-Place | `O(N)` | `O(1)` |
 
-### 4.2 Range Sum Query
+### 5.2 Range Sum Query
 
-The solution is covered in Section 2.
+The prefix sum solution is covered in Section 3.
 
 **Brute Force Approach:**
 
@@ -201,16 +240,14 @@ public int[] rangeSumBruteForce(int[] arr, int[][] queries) {
 
 **Complexity Analysis:**
 
-- Brute Force: O(Q × N) in the worst case.
-- Prefix Sum: O(N + Q).
+- Brute Force: `O(Q × N)` in the worst case.
+- Prefix Sum: `O(N + Q)`.
 
-### 4.3 Equilibrium Index
+### 5.3 Equilibrium Index
 
 **Approach: Using Left Sum and Right Sum**
 
-An equilibrium index is an index where:
-
-`Left Sum = Right Sum`
+An equilibrium index is an index where the sum of elements on its left is equal to the sum of elements on its right.
 
 Consider:
 
@@ -263,8 +300,7 @@ public int equilibriumIndex(int[] arr) {
 - Time Complexity: `O(N)` — Two traversals of the array.
 - Space Complexity: `O(1)` — Only variables are maintained.
 
-## 5. Additional Problems to Practice
-
+## 6. Additional Problems to Practice
 
 ---
 
