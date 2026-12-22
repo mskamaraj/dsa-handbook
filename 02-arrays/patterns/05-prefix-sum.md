@@ -2,7 +2,9 @@
 
 ## 1. What Is Prefix Sum?
 
-A **prefix sum** is the cumulative sum of an array from the beginning up to each position.
+Prefix Sum is a problem-solving pattern used to efficiently solve problems involving cumulative sums and sum calculations over ranges or subarrays.
+
+Instead of repeatedly traversing an array to calculate sums, we precompute cumulative sums and reuse them to reduce redundant calculations.
 
 In simple words, we create a second array where every element stores the sum of all elements before it, including the current element.
 
